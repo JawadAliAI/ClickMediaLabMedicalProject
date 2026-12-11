@@ -64,6 +64,46 @@ iframe{width:100%;height:calc(100vh - 260px);min-height:480px;border:1px solid v
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#888}.dot.up{background:#22c55e}.dot.down{background:#ef4444}
 #status a{color:#9fd3ea;cursor:pointer;margin-left:auto}
 @media(max-width:640px){header{padding:12px}nav{margin-left:0;width:100%}nav button{flex:1;padding:8px 6px;font-size:13px}.msg{max-width:92%}main{padding:14px 10px 90px}}
+.split{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.split-l{flex:3 1 460px}.split-l .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.split-r{flex:2 1 300px;display:flex;flex-direction:column;gap:12px;padding-left:20px;border-left:1px solid #dfe6ee}
+@media(max-width:820px){.split-r{border-left:0;padding-left:0}.split-l .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chip{display:inline-block;background:#eef4fa;border-radius:999px;padding:2px 10px;font-size:12px;margin:2px 2px 0 0}
+.tip{position:relative}
+.tip::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 10px);width:320px;max-width:80vw;background:#14213d;color:#fff;font-size:12.5px;font-weight:400;line-height:1.45;text-align:left;padding:10px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:30;white-space:normal}
+.tip:hover::after,.tip:focus-visible::after{opacity:1;transform:none}
+.fr-head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 26px;border-radius:16px;color:#fff;background:linear-gradient(125deg,#0a5675,var(--pri) 50%,#14213d)}
+.fr-name{font-size:26px;font-weight:700}.fr-meta{opacity:.85}.fr-age{text-align:center}.fr-age-v{font-size:64px;font-weight:700;line-height:1}.fr-age-l{font-size:13px;opacity:.85}
+.fr-sec{margin-top:28px}.fr-sec>h3{font-size:19px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.fr-grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.fr-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:6px}.fr-card.ch{background:#f0f4f8}.fr-card.na{opacity:.7}
+.fr-l{font-size:13px;font-weight:600;color:var(--muted)}.fr-bv{font-size:38px;font-weight:700;line-height:1.05}.fr-bv small{font-size:14px;color:var(--muted);font-weight:500}
+.fr-delta{align-self:flex-start;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px}.fr-delta.good{background:#e6f6ee;color:#1d7a4d}.fr-delta.bad{background:#fdeaea;color:#c0392b}
+.fr-axis{position:relative;height:84px;margin:24px 10px 4px}.fr-axis-line{position:absolute;left:0;right:0;top:40px;height:6px;border-radius:3px;background:linear-gradient(90deg,#d9efe4,#e8eef0 50%,#f7dde2)}
+.fr-axis-ch{position:absolute;top:22px;height:42px;border-left:3px solid #14213d}.fr-axis-ch span{position:absolute;top:-20px;white-space:nowrap;font-size:12px;font-weight:700;color:#14213d;transform:translateX(-50%)}
+.fr-axis-pt{position:absolute;top:35px;width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transform:translateX(-50%)}
+.fr-axis-pt span{position:absolute;top:22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11.5px;color:var(--muted)}
+.fr-axis-pt.p0{background:var(--pri)}.fr-axis-pt.p1{background:#6d4bb0}.fr-axis-pt.p2{background:#d9822b}.fr-axis-pt.p1 span{top:-22px}
+.fr-amin,.fr-amax{position:absolute;top:52px;font-size:11px;color:var(--muted)}.fr-amin{left:0}.fr-amax{right:0}
+.fr-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.fr-stage{display:flex;gap:2px;margin-top:6px}.fr-stage div{flex:1;color:#fff;font-size:11px;text-align:center;padding:5px 0;opacity:.45;border-radius:4px}.fr-stage div.on{opacity:1;font-weight:700;outline:2px solid #14213d}
+.fr-sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.fr-grp h4{font-size:15px;margin:20px 0 4px;color:var(--pri)}
+.fr-row{display:grid;grid-template-columns:minmax(150px,1.3fr) 110px minmax(150px,1.5fr) 90px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.fr-v small{color:var(--muted)}.fr-rb{position:relative;padding-bottom:14px}
+.fr-rbar{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,#fbe3d6 0 25%,#d9efe4 25% 75%,#fbe3d6 75%)}
+.fr-rbar i{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:#14213d;transform:translateX(-50%)}
+.fr-rlbl{position:relative;height:12px}.fr-rlbl span{position:absolute;transform:translateX(-50%);font-size:10.5px;color:var(--muted)}
+.fr-chips{display:flex;flex-wrap:wrap;gap:10px}.fr-pchip{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;font-size:13px}.fr-pchip em{color:#c0392b;font-style:normal;font-weight:600}
+.fr-disc{margin-top:18px;padding:14px 18px;border-radius:12px;background:#f0f4f8;border-left:4px solid #14213d;font-size:14px}
+@media print{body.print-full header,body.print-full nav,body.print-full .tab:not(.active),body.print-full #tab-lab>.card:first-child,body.print-full #tab-history>.card:first-child,body.print-full #status,body.print-full .noprint{display:none!important}}
+.fr-dept{margin-top:4px;font-weight:600;opacity:.95}
+.fr-bm{border:1px solid var(--line);border-left-width:5px;border-radius:12px;padding:6px 16px 12px;margin-bottom:12px;background:#fff}
+.fr-bm.high,.fr-bm.low{border-left-color:#c0392b}.fr-bm.normal{border-left-color:#2e9d68}.fr-bm.unknown{border-left-color:#9aa8b5}
+.fr-bm .fr-row{border-bottom:1px dashed var(--line)}
+.fr-bm-body{font-size:14px;line-height:1.5}.fr-bm-body p{margin:8px 0}
+.fr-dcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:6px}
+.fr-dcol{background:#f7fafb;border-radius:10px;padding:10px 12px}.fr-dcol h5{margin:0 0 4px;font-size:13px;color:var(--pri)}.fr-dcol ul{margin:0;padding-left:18px}.fr-dcol li{margin:3px 0}
+.autofilled{background:#ecfdf3!important;border-color:#34a853!important}
 </style>
 </head>
 <body>
@@ -73,8 +113,9 @@ iframe{width:100%;height:calc(100vh - 260px);min-height:480px;border:1px solid v
   <nav>
     <button data-tab="chat" class="active">AI Doctor Chat</button>
     <button data-tab="lab">Lab Report Analysis</button>
+    <button data-tab="history">History</button>
     <button data-tab="avatar">Avatar Doctor</button>
-    <a href="/static/assess.html" style="background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;text-decoration:none">Assessments</a>
+
   </nav>
 </header>
 
@@ -84,7 +125,7 @@ iframe{width:100%;height:calc(100vh - 260px);min-height:480px;border:1px solid v
   <div class="card" id="nameCard">
     <h2>Start a consultation</h2>
     <p class="sub">Enter the patient's name. Conversation history is kept per patient on the chat server.</p>
-    <div class="actions"><input id="nameInput" placeholder="Patient name, e.g. Sarah Khan" style="max-width:340px"><button class="btn" id="startBtn">Start chat</button></div>
+    <div class="actions"><input id="nameInput" placeholder="Patient name, e.g. Michael Johnson" style="max-width:340px"><button class="btn" id="startBtn">Start chat</button></div>
   </div>
   <div class="card" id="chatCard" style="display:none">
     <div class="actions" style="justify-content:space-between;margin-bottom:10px">
@@ -113,19 +154,29 @@ iframe{width:100%;height:calc(100vh - 260px);min-height:480px;border:1px solid v
     <h2>Lab Report Analysis</h2>
     <p class="sub">Enter results in the units shown. One submission runs the LLM insight engine and both biological-age models in parallel.</p>
     <form id="labForm">
-      <fieldset><legend>Patient</legend><div class="grid">
-        <div><label>Patient ID</label><input name="id" value="PT01"></div>
-        <div><label>Age (years)</label><input name="age" type="number" step="1" min="1" max="120" required></div>
-        <div><label>Gender</label><select name="gender"><option value="male">Male</option><option value="female">Female</option></select></div>
-        <div><label>Height (cm)</label><input name="height" type="number" step="any"></div>
-        <div><label>Weight (kg)</label><input name="weight" type="number" step="any"></div>
-      </div></fieldset>
+      <fieldset><legend>Patient</legend>
+      <div class="split">
+        <div class="split-l"><div class="grid">
+          <div><label>Patient ID</label><input name="id" value="PT01"></div>
+          <div><label>Age (years)</label><input name="age" type="number" step="1" min="1" max="120" required></div>
+          <div><label>Gender</label><select name="gender"><option value="male">Male</option><option value="female">Female</option></select></div>
+          <div><label>Height (cm)</label><input name="height" type="number" step="any"></div>
+          <div><label>Weight (kg)</label><input name="weight" type="number" step="any"></div>
+        </div></div>
+        <div class="split-r">
+          <div><label>Department to analyze</label><select id="deptSelect"><option value="general">General (all systems)</option></select></div>
+          <div><label>Upload lab report (PDF / image)</label><input type="file" id="reportFile" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/*"></div>
+          <div id="uploadBusy" class="sub"></div>
+        </div>
+      </div>
+      <div class="note" id="deptNote" style="margin-top:8px">Upload a report to fill the values automatically. Pick a department and the optional markers below switch to that specialty; the insights are limited to it. Biological age always uses the required markers.</div></fieldset>
       <fieldset><legend>Biological-age markers (required)</legend><div class="grid" id="coreGrid"></div></fieldset>
-      <fieldset><legend>Additional markers (optional)</legend><div class="grid" id="extraGrid"></div></fieldset>
+      <fieldset><legend id="extraLegend">Additional markers (optional)</legend><div class="grid" id="extraGrid"></div></fieldset>
       <div class="actions">
         <button type="button" class="btn ghost" id="sampleBtn">Load sample values</button>
         <button type="reset" class="btn ghost">Clear</button>
-        <button type="submit" class="btn" id="analyzeBtn">Analyze report</button>
+        <button type="submit" class="btn tip" id="analyzeBtn" data-tip="Quick analysis: biological age (XGBoost + Model v2 average) and Phenotypic Age, your biomarkers against age/gender reference ranges, and AI clinical insights (top priorities, strengths, system analysis, action plan) for the selected department.">Analyze report</button>
+        <button type="submit" class="btn tip" id="fullBtn" data-tip="Department-specific full report: every biomarker of the selected department with its range bar and status, and for each one what it is, why it may be high or low, what that can lead to and how to bring it back to normal. Plus kidney/metabolic scores, panels reviewed and limitations. Printable and downloadable.">Full report</button>
         <span id="labBusy"></span>
       </div>
       <div class="note"><b>Unit conversions used for the bio-age models:</b> albumin g/dL x 10 = g/L; creatinine mg/dL x 88.42 = umol/L; glucose mg/dL / 18.016 = mmol/L; WBC 10^3/uL = 10^9/L.
@@ -135,6 +186,18 @@ iframe{width:100%;height:calc(100vh - 260px);min-height:480px;border:1px solid v
     </form>
   </div>
   <div id="labResults"></div>
+</section>
+
+<!-- HISTORY -->
+<section id="tab-history" class="tab">
+  <div class="card">
+    <div class="actions" style="justify-content:space-between;margin-bottom:12px">
+      <div><h2>History</h2><p class="sub" style="margin:0">Every analysis from the Lab Report tab is saved here (biological age, assessments, AI insights).</p></div>
+      <div class="actions"><input id="histPatient" placeholder="Filter by Patient ID" style="width:200px"><button class="btn ghost" id="histRefresh">Refresh</button></div>
+    </div>
+    <div id="histList"></div>
+  </div>
+  <div id="histDetail"></div>
 </section>
 
 <!-- AVATAR -->
@@ -168,6 +231,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x === b));
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.id === 'tab-' + b.dataset.tab));
   if (b.dataset.tab === 'avatar' && !$('#avatarFrame').src) loadAvatar();
+  if (b.dataset.tab === 'history') loadHistory();
 });
 
 /* ---------- health ---------- */
@@ -271,19 +335,79 @@ const CORE = [
   ['albumin', 'Albumin', 'g/dL', 4.1], ['creatinine', 'Creatinine', 'mg/dL', 1.1], ['fasting_blood_sugar', 'Fasting glucose', 'mg/dL', 104],
   ['hs_crp', 'hs-CRP', 'mg/L', 2.8], ['lymphocytes', 'Lymphocytes', '%', 27], ['mcv', 'MCV', 'fL', 91],
   ['rdw', 'RDW', '%', 13.9], ['alp', 'Alkaline phosphatase', 'U/L', 84], ['wbc', 'WBC', '10^3/uL', 7.2]];
-const EXTRA = [
+const EXTRA = [ // general view + sample values
   ['hemoglobin', 'Hemoglobin', 'g/dL', 14.6], ['urea', 'Urea', 'mg/dL', 34], ['uric_acid', 'Uric acid', 'mg/dL', 7.6], ['egfr', 'eGFR', 'mL/min/1.73m2', 78],
   ['sodium', 'Sodium', 'mmol/L', 140], ['potassium', 'Potassium', 'mmol/L', 4.3], ['hb1ac', 'HbA1c', '%', 5.9], ['insulin', 'Insulin', 'uIU/mL', 14],
   ['total_cholesterol', 'Total cholesterol', 'mg/dL', 218], ['ldl', 'LDL', 'mg/dL', 142], ['hdl', 'HDL', 'mg/dL', 41], ['triglycerides', 'Triglycerides', 'mg/dL', 176],
   ['alt', 'ALT', 'U/L', 38], ['ast', 'AST', 'U/L', 29], ['ggt', 'GGT', 'U/L', 44], ['total_bilirubin', 'Total bilirubin', 'mg/dL', 0.8],
   ['tsh', 'TSH', 'uIU/mL', 2.4], ['vitamin_d', 'Vitamin D', 'ng/mL', 19], ['vitamin_b12', 'Vitamin B12', 'pg/mL', 310], ['iron', 'Iron', 'ug/dL', 92], ['homocysteine', 'Homocysteine', 'umol/L', 13.5]];
+const CORE_KEYS = new Set(CORE.map(c => c[0]));
+let CAT = {};            // key -> [key, label, unit]   (from /static/markers.json)
+let DEPTS = {};          // id -> {label, markers[]}    (from the Insight API, via /api/departments)
+let deptId = 'general';
+const pinned = new Set(); // extra markers shown because an uploaded report contained them
+const SAMPLE_VAL = Object.assign({
+  calcium: 9.4, phosphorus: 3.6, chloride: 102, amylase: 68, lipase: 42, bicarbonate: 24, serum_osmolality: 289, ionized_calcium: 1.2,
+  c_peptide: 2.1, homa_ir: 3.4, cholesterol_hdl_ratio: 5.3, apo_a1: 52, apo_b: 112, apo_ratio: 0.8,
+  total_protein: 7.1, ld: 190, globulin: 3.0, albumin_globulin_ratio: 1.4, magnesium: 2.0, direct_bilirubin: 0.2, indirect_bilirubin: 0.6, ammonia: 35,
+  ck: 140, ck_mb: 3.2, zinc: 85, copper: 100, selenium: 110, tibc: 340, transferrin: 260,
+  total_testosterone: 480, free_testosterone: 90, estrogen: 30, progesterone: 0.6, dhea_s: 220, shbg: 35, lh: 5.5, fsh: 6.2,
+  free_t3: 3.1, free_t4: 1.2, total_t3: 1.1, total_t4: 8.0, reverse_t3: 20, tpo_ab: 12, tg_ab: 15,
+  cortisol: 14, acth: 25, igf1: 150, leptin: 8, adiponectin: 9,
+  ca125: 18, ca15_3: 20, ca19_9: 22, psa: 1.4, cea: 2.1, calcitonin: 4, afp: 4, tnf: 6,
+  igg: 11, ige: 80, anti_ccp: 8, dsdna: 15, ssa_ssb: 5, rnp: 10, sm_antibodies: 0.4, anca: 3, il6: 3.5
+}, Object.fromEntries([...CORE, ...EXTRA].map(([k, , , v]) => [k, v])));
+function extraList() {
+  const base = deptId === 'general' ? EXTRA.map(e => e[0]) : ((DEPTS[deptId] || {}).markers || []);
+  const keys = [...new Set([...base, ...pinned])].filter(k => !CORE_KEYS.has(k));
+  return keys.map(k => CAT[k] || EXTRA.find(e => e[0] === k)).filter(Boolean);
+}
+function renderExtra() {
+  const grid = $('#extraGrid'), keep = {};
+  grid.querySelectorAll('input').forEach(i => { if (i.value !== '') keep[i.name] = [i.value, i.classList.contains('autofilled')]; });
+  const list = extraList();
+  grid.innerHTML = list.map(f => field(f, false)).join('');
+  list.forEach(([k]) => { const i = grid.querySelector(`[name="${k}"]`); if (keep[k]) { i.value = keep[k][0]; if (keep[k][1]) i.classList.add('autofilled'); } });
+  const d = deptId === 'general' ? 'Additional markers (optional)' : `${(DEPTS[deptId] || {}).label || deptId} markers (optional)`;
+  $('#extraLegend').textContent = d;
+}
 const SAMPLE_PT = {id: 'PT-DEMO-01', age: 52, gender: 'male', height: 175, weight: 84};
-const field = ([k, l, u], req) => `<div><label>${l} <span style="opacity:.7">(${u})</span></label><input name="${k}" type="number" step="any" ${req ? 'required min="0.0001"' : ''}></div>`;
+const field = ([k, l, u], req) => `<div><label>${l}${u ? ` <span style="opacity:.7">(${u})</span>` : ''}</label><input name="${k}" type="number" step="any" ${req ? 'required min="0.0001"' : ''}></div>`;
 $('#coreGrid').innerHTML = CORE.map(f => field(f, true)).join('');
-$('#extraGrid').innerHTML = EXTRA.map(f => field(f, false)).join('');
+renderExtra();
 $('#sampleBtn').onclick = () => {
   const f = $('#labForm'); Object.entries(SAMPLE_PT).forEach(([k, v]) => f.elements[k].value = v);
-  [...CORE, ...EXTRA].forEach(([k, , , v]) => f.elements[k].value = v);
+  [...CORE, ...extraList()].forEach(([k]) => { if (SAMPLE_VAL[k] != null) f.elements[k].value = SAMPLE_VAL[k]; });
+};
+$('#labForm').addEventListener('reset', () => { pinned.clear(); deptId = 'general'; setTimeout(() => { document.querySelectorAll('.autofilled').forEach(i => i.classList.remove('autofilled')); renderExtra(); $('#uploadBusy').textContent = ''; }, 0); });
+
+Promise.all([fetch('/static/markers.json').then(r => r.json()), fetch('/api/departments').then(r => r.ok ? r.json() : {})]).then(([cat, depts]) => {
+  CAT = Object.fromEntries(cat.map(m => [m.key, [m.key, m.label, m.unit]]));
+  DEPTS = depts && !depts.error ? depts : {};
+  $('#deptSelect').innerHTML += Object.entries(DEPTS).map(([id, d]) => `<option value="${esc(id)}">${esc(d.label)}</option>`).join('');
+  if (!Object.keys(DEPTS).length) $('#deptNote').textContent = 'Department list unavailable (Insight API offline). Showing the general marker set.';
+  renderExtra();
+}).catch(() => {});
+$('#deptSelect').onchange = e => { deptId = e.target.value; renderExtra(); };
+
+/* ---- upload a report -> auto-fill ---- */
+$('#reportFile').onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  const busy = $('#uploadBusy'); busy.innerHTML = '<span class="spinner"></span> Reading report...';
+  try {
+    const fd = new FormData(); fd.append('file', file);
+    const r = await api('/api/extract', {method: 'POST', body: fd});
+    const f = $('#labForm'), vals = r.values || {}, pt = r.patient || {};
+    Object.keys(vals).forEach(k => { if (!CORE_KEYS.has(k) && !extraList().some(x => x[0] === k)) pinned.add(k); });
+    renderExtra();
+    let n = 0;
+    Object.entries(vals).forEach(([k, v]) => { const i = f.elements[k]; if (i) { i.value = v; i.classList.add('autofilled'); n++; } });
+    ['age', 'gender', 'height', 'weight'].forEach(k => { if (pt[k] != null && !f.elements[k].value) { f.elements[k].value = pt[k]; f.elements[k].classList.add('autofilled'); } });
+    const outside = Object.keys(vals).filter(k => !CORE_KEYS.has(k) && deptId !== 'general' && !((DEPTS[deptId] || {}).markers || []).includes(k)).length;
+    const np = ['age', 'gender', 'height', 'weight'].filter(k => pt[k] != null).length;
+    busy.textContent = !n && np ? `No lab biomarkers found in this file (it may not be a lab report), but ${np} patient detail(s) were filled in.` : n ? `${n} value(s) filled in (green). Please review them before analyzing.${outside ? ` ${outside} are outside the selected department and are not used in its insights.` : ''}` : 'No lab values were found in this file.';
+  } catch (err) { busy.textContent = ''; alert('Upload failed: ' + err.message); }
+  e.target.value = '';
 };
 let RANGES = {}; fetch('/api/ranges').then(r => r.json()).then(j => RANGES = j).catch(() => {});
 function refFor(key, age, gender) {
@@ -301,38 +425,276 @@ function judge(val, range) {
 const settle = p => p.then(v => ({ok: true, v}), e => ({ok: false, e: e.message}));
 const post = (u, body) => api(u, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
 
+/* ---------- assessments (merged from the Assessments workspace) ---------- */
+const V2 = '/api/v2';
+const DEPT_SCOPE = { // department id -> predicate over a v2 assessment (id, specialty)
+  cardiology: a => a.specialty === 'cardiology', endocrinology: a => a.specialty === 'endocrinology', nephrology: a => a.specialty === 'nephrology',
+  hepatology: a => a.specialty === 'hepatology_gi', hematology: a => a.specialty === 'hematology', oncology: a => a.specialty === 'oncology',
+  rheumatology: a => a.specialty === 'immunology_rheumatology' || a.assessment_id.startsWith('neph.gout'),
+  orthopedics: a => a.assessment_id.startsWith('endo.bone') || a.assessment_id.startsWith('neph.gout'), nutrition: a => a.specialty === 'nutrition'};
+const PHENO_ID = 'gero.bioage.phenoage_levine_2018';
+let REG = {}; // biomarker id -> registry units
+fetch(V2 + '/registry/biomarkers').then(r => r.json()).then(j => { (j.biomarkers || []).forEach(b => REG[b.id] = b); }).catch(() => {});
+const nu = u => String(u || '').replace(/[µμ]/g, 'u').replace(/²/g, '2').replace(/\s/g, '').toLowerCase();
+function unitFor(k, formUnit) {
+  const u = (REG[k] || {}).units; if (!u) return formUnit || null;
+  const hit = (u.accepted || []).find(a => nu(a) === nu(formUnit));
+  return hit || u.canonical || formUnit || null;
+}
+const scopeOf = id => id === 'general' ? (() => true) : (DEPT_SCOPE[id] || (() => true));
+
+async function runAssessments(ctx) {
+  // A fresh private patient per analysis, so values from earlier analyses can never leak into this one.
+  const s = await post(V2 + '/patients', {display_name: String(ctx.id).slice(0, 80)});
+  const H = {'X-Patient-Token': s.token, 'Content-Type': 'application/json'};
+  const call = (p, method, body) => api(V2 + '/patients/' + s.patient_id + p, {method, headers: H, body: body ? JSON.stringify(body) : undefined});
+  await call('/profile', 'PATCH', {age: ctx.age, sex: ctx.gender, height_cm: ctx.height ?? null, weight_kg: ctx.weight ?? null});
+  const today = new Date().toISOString().slice(0, 10);
+  await call('/observations', 'POST', {observations: ctx.entered.map(({k, l, u, v}) => ({biomarker_id: k, raw_name: l, value: v, unit: unitFor(k, u), collected_at: today, status: 'confirmed'}))});
+  const inScope = scopeOf(ctx.dept);
+  const list = ((await call('/available-assessments', 'GET')).assessments || []).filter(a =>
+    a.output_type !== 'unsupported' && !/^gero\.bioage\.bioage_/.test(a.assessment_id) && (ctx.only ? ctx.only.includes(a.assessment_id) : ((ctx.always || [PHENO_ID]).includes(a.assessment_id) || inScope(a))));
+  const items = await Promise.all(list.map(async a => {
+    if (a.status !== 'available') return {id: a.assessment_id, name: a.name, specialty: a.specialty, status: 'missing', missing: (a.missing_required || []).map(m => m.biomarker_id || m.id || m)};
+    const r = await settle(call('/assessments/' + encodeURIComponent(a.assessment_id) + '/run', 'POST', {}));
+    return r.ok ? {id: a.assessment_id, name: a.name, specialty: a.specialty, status: 'done', run: r.v} : {id: a.assessment_id, name: a.name, specialty: a.specialty, status: 'error', error: r.e};
+  }));
+  return items;
+}
+const bmLabel = k => (CAT[k] && CAT[k][1]) || (EXTRA.find(e => e[0] === k) || CORE.find(e => e[0] === k) || [])[1] || pretty(k);
+function resultKv(res) {
+  return Object.entries(res || {}).filter(([k, v]) => typeof v === 'number' || (typeof v === 'string' && v.length < 40 && !/payload|convention/.test(k)))
+    .map(([k, v]) => `<span class="chip">${esc(pretty(k))}: <b>${esc(v)}</b></span>`).join(' ');
+}
+function renderAssessments(items) {
+  const done = items.filter(i => i.status === 'done'), miss = items.filter(i => i.status !== 'done');
+  let h = '<h2>Assessments</h2><p class="sub">Validated models, formulas and reference-range panels for the selected department. Descriptive only, not a diagnosis.</p>';
+  if (!done.length) h += '<p class="sub">No assessment could be run with the values entered.</p>';
+  h += done.map(({name, run}) => {
+    const r = run.result || {}, rows = (r.markers || []).filter(m => m.status === 'present');
+    const tbl = rows.length ? `<div class="tbl"><table><thead><tr><th>Marker</th><th>Value</th><th>Reference</th><th>Flag</th></tr></thead><tbody>${rows.map(m => {
+      const f = m.flag || 'unknown', cls = f === 'normal' ? 'good' : f === 'unknown' ? 'mid' : 'badc';
+      const ref = m.ref_low != null || m.ref_high != null ? `${m.ref_low ?? ''} - ${m.ref_high ?? ''}` : (m.ref_text || '-');
+      return `<tr><td>${esc(m.name)}</td><td><b>${esc(m.value ?? m.value_text)}</b> ${esc(m.unit || '')}</td><td>${esc(ref)}</td><td><span class="pill ${cls}">${esc(f)}</span></td></tr>`; }).join('')}</tbody></table></div>` : '';
+    const absent = (r.markers || []).filter(m => m.status === 'missing').map(m => esc(m.name)).join(', ');
+    const w = (run.warnings || []).filter(x => !/^CRP unit convention/.test(x));
+    return `<div class="sysc" style="margin-bottom:10px"><b>${esc(name)}</b>${esc(run.interpretation_text || '')}${r.markers ? '' : `<div style="margin-top:6px">${resultKv(r)}</div>`}${tbl}${absent ? `<div class="sub" style="margin-top:6px">Not entered: ${absent}</div>` : ''}${w.length ? `<div class="sub">${w.map(esc).join(' ')}</div>` : ''}</div>`;
+  }).join('');
+  if (miss.length) h += `<details><summary class="sub" style="cursor:pointer">${miss.length} more assessment(s) need additional values</summary><ul class="clean">${miss.map(m =>
+    `<li><b>${esc(m.name)}</b>${m.status === 'error' ? ': ' + esc(m.error) : (m.missing && m.missing.length ? ' needs ' + m.missing.map(x => esc(bmLabel(x))).join(', ') : '')}</li>`).join('')}</ul></details>`;
+  return h;
+}
+const phenoOf = items => { const p = (items || []).find(i => i.id === PHENO_ID && i.status === 'done'); return p ? p.run.result.phenotypic_age_years : null; };
+
+/* ---------- analysis rendering (shared by Lab results and History) ---------- */
+const bioAge = A => { const m = [A.xa, A.va].filter(x => x != null); return m.length ? m.reduce((p, c) => p + c, 0) / m.length : null; };
+function agesHtml(A, age) {
+  const errOf = r => r.ok ? (r.v.error || 'Unexpected response') : r.e;
+  const b = bioAge(A);
+  const bio = b != null ? ageCard('Biological age', b, age) : (A.xr && A.vr ? errCard('Biological age', errOf(A.xr)) : '<div class="age"><span class="spinner"></span><div class="l">Biological age running</div></div>');
+  const pheno = A.pa != null ? ageCard('Phenotypic age (Levine 2018)', A.pa, age) : (A.paPending ? '<div class="age"><span class="spinner"></span><div class="l">Phenotypic age running</div></div>' : '');
+  return ageCard('Chronological age', age, null) + bio + pheno;
+}
+
 $('#labForm').onsubmit = async ev => {
   ev.preventDefault();
   const f = ev.target, num = k => f.elements[k].value === '' ? null : parseFloat(f.elements[k].value);
-  const age = parseInt(f.elements.age.value, 10), gender = f.elements.gender.value;
-  const insightBody = {id: f.elements.id.value || 'PT01', age, gender};
+  const age = parseInt(f.elements.age.value, 10), gender = f.elements.gender.value, dept = deptId;
+  const deptLabel = dept === 'general' ? 'General (all systems)' : ((DEPTS[dept] || {}).label || dept);
+  const insightBody = {id: f.elements.id.value || 'PT01', age, gender, department: dept};
   ['height', 'weight'].forEach(k => { if (num(k) != null) insightBody[k] = num(k); });
   const entered = [];
-  [...CORE, ...EXTRA].forEach(([k, l, u]) => { const v = num(k); if (v != null) { insightBody[k] = v; entered.push({k, l, u, v}); } });
+  [...CORE, ...extraList()].forEach(([k, l, u]) => { const v = num(k); if (v != null) { insightBody[k] = v; entered.push({k, l, u, v}); } });
   const crpMgdl = num('hs_crp') / 10;
   const xgbBody = {age, albumin_gL: num('albumin') * 10, creat_umol: num('creatinine') * 88.42, glucose_mmol: num('fasting_blood_sugar') / 18.016,
     lncrp: Math.log(num('hs_crp') / CRP_LN_DIVISOR), lymph: num('lymphocytes'), mcv: num('mcv'), rdw: num('rdw'), alp: num('alp'), wbc: num('wbc')};
   const v2Body = {albumin_gl: xgbBody.albumin_gL, creatinine_umoll: xgbBody.creat_umol, glucose_mmoll: xgbBody.glucose_mmol, crp_mgdl: crpMgdl,
     lymphocyte_percent: xgbBody.lymph, mcv_fl: xgbBody.mcv, rdw_percent: xgbBody.rdw, alkp_ul: xgbBody.alp, wbc_10_9l: xgbBody.wbc, chronic_age: age};
-  $('#analyzeBtn').disabled = true; $('#labBusy').innerHTML = '<span class="spinner"></span> Analyzing (the LLM insight can take 20-60 s)...';
+  $('#analyzeBtn').disabled = true; $('#fullBtn').disabled = true; $('#labBusy').innerHTML = '<span class="spinner"></span> Analyzing (the LLM insight can take 20-60 s)...';
+  if (ev.submitter && ev.submitter.id === 'fullBtn') {
+    const inDept = k => dept === 'general' || ((DEPTS[dept] || {}).markers || []).includes(k);
+    const deptEntered = entered.filter(e => inDept(e.k));
+    if (!deptEntered.length) { $('#labBusy').textContent = `Enter at least one ${deptLabel} marker for the full report.`; $('#analyzeBtn').disabled = false; $('#fullBtn').disabled = false; return; }
+    await runFull({patient: {id: insightBody.id, age, gender, height: num('height'), weight: num('weight')}, dept, deptLabel, entered: deptEntered, insightBody,
+      ctx: {id: insightBody.id, age, gender, height: num('height'), weight: num('weight'), entered, dept}});
+    $('#analyzeBtn').disabled = false; $('#fullBtn').disabled = false; if (!/^(Saved|Could)/.test($('#labBusy').textContent)) $('#labBusy').textContent = '';
+    return;
+  }
   const out = $('#labResults');
-  out.innerHTML = `<div class="card"><h2>Biological age</h2><div class="ages" id="ageBox">${ageCard('Chronological age', age, null)}<div class="age"><span class="spinner"></span><div class="l">Bio-age models running</div></div></div></div>` +
-    biomarkerTable(entered, age, gender) + `<div class="card" id="insightBox"><h2>AI clinical insights</h2><p class="sub"><span class="spinner"></span> Generating insights...</p></div>`;
+  const A = {xa: null, va: null, pa: null, xr: null, vr: null, paPending: true};
+  const ageBox = () => $('#ageBox').innerHTML = agesHtml(A, age);
+  out.innerHTML = `<div class="actions noprint" style="justify-content:flex-end;margin-bottom:10px"><button type="button" class="btn ghost" data-print>Print report</button><button type="button" class="btn" data-download>Download report</button></div><div class="rpt" data-name="${esc(insightBody.id)}_analysis">` +
+    `<div class="card"><h2>Biological age</h2><div class="ages" id="ageBox"></div></div>` +
+    biomarkerTable(entered, age, gender) +
+    `<div class="card" id="insightBox"><h2>AI clinical insights</h2><p class="sub"><span class="spinner"></span> Generating insights...</p></div></div>`;
+  ageBox();
   const pX = settle(post('/api/bioage/xgb', xgbBody)), pV = settle(post('/api/bioage/v2', v2Body)), pI = settle(post('/api/insight', insightBody));
-  Promise.all([pX, pV]).then(([x, v]) => {
-    const val = (r, key) => r.ok && typeof r.v[key] === 'number' ? r.v[key] : null;
-    const xa = val(x, 'Predicted Biological Age of Patient'), va = val(v, 'predicted_biological_age');
-    const errOf = r => r.ok ? (r.v.error || 'Unexpected response') : r.e;
-    const avg = [xa, va].filter(a => a != null);
-    $('#ageBox').innerHTML = ageCard('Chronological age', age, null) +
-      (xa != null ? ageCard('Biological age - XGBoost model', xa, age) : errCard('XGBoost model', errOf(x))) +
-      (va != null ? ageCard('Biological age - Model v2', va, age) : errCard('Model v2', errOf(v))) +
-      (avg.length === 2 ? ageCard('Consensus (mean)', (xa + va) / 2, age) : '');
-  });
-  pI.then(r => { $('#insightBox').innerHTML = r.ok ? renderInsight(r.v) : `<h2>AI clinical insights</h2><div class="err">${esc(r.e)}</div>`; });
-  await Promise.all([pX, pV, pI]);
-  $('#analyzeBtn').disabled = false; $('#labBusy').textContent = '';
+  const pA = settle(runAssessments({id: insightBody.id, age, gender, height: num('height'), weight: num('weight'), entered, dept, only: [PHENO_ID]}));
+  const val = (r, key) => r.ok && typeof r.v[key] === 'number' ? r.v[key] : null;
+  const [x, v] = await Promise.all([pX, pV]);
+  A.xa = val(x, 'Predicted Biological Age of Patient'); A.va = val(v, 'predicted_biological_age'); A.xr = x; A.vr = v; ageBox();
+  let items = [], insight = null;
+  const ra = await pA;
+  if (ra.ok) { items = ra.v; A.pa = phenoOf(items); }
+  A.paPending = false; ageBox();
+  const ri = await pI;
+  if (ri.ok) insight = ri.v;
+  $('#insightBox').innerHTML = ri.ok ? renderInsight(ri.v) : `<h2>AI clinical insights</h2><div class="err">${esc(ri.e)}</div>`;
+  $('#analyzeBtn').disabled = false; $('#fullBtn').disabled = false; $('#labBusy').textContent = '';
+  // save to History (only successful numbers are stored)
+  try {
+    await post('/api/history', {patient: {id: insightBody.id, age, gender, height: num('height'), weight: num('weight')}, department: dept, department_label: deptLabel,
+      ages: {xa: A.xa, va: A.va, pa: A.pa}, entered, assessments: items, insight});
+    $('#labBusy').textContent = 'Saved to History.';
+  } catch (e) { $('#labBusy').textContent = 'Could not save to History: ' + e.message; }
 };
+
+/* ---------- full health report (same layout for every department) ---------- */
+const barPos = (v, lo, hi) => {
+  if (lo != null && hi != null && hi > lo) return v < lo ? Math.max(2, 25 * v / lo) : v > hi ? Math.min(98, 75 + 25 * Math.min(1, (v - hi) / (hi - lo))) : 25 + 50 * (v - lo) / (hi - lo);
+  return 50;
+};
+function rangeBounds(range) {
+  const r = String(range || '').replace(/\s/g, ''); let m;
+  if ((m = r.match(/^([\d.]+)-([\d.]+)$/))) return [+m[1], +m[2]];
+  if ((m = r.match(/^<=?([\d.]+)$/))) return [null, +m[1]];
+  if ((m = r.match(/^>=?([\d.]+)$/))) return [+m[1], null];
+  return null;
+}
+function frRow({k, l, u, v}, age, gender) {
+  const ref = refFor(k, age, gender), st = ref ? judge(v, ref.range) : null, b = ref ? rangeBounds(ref.range) : null;
+  const cls = st === 'Normal' ? 'good' : st ? 'badc' : 'mid';
+  const bar = b && b[0] != null && b[1] != null ? `<div class="fr-rbar"><i style="left:${barPos(v, b[0], b[1]).toFixed(1)}%"></i></div><div class="fr-rlbl"><span style="left:25%">${b[0]}</span><span style="left:75%">${b[1]}</span></div>`
+    : '<span class="sub">No range bar</span>';
+  return `<div class="fr-row"><div><b>${esc(l)}</b><div class="sub">${ref ? 'Normal ' + esc(ref.range + ' ' + (ref.unit || '')) : 'Range not available'}</div></div>
+    <div class="fr-v">${esc(v)} <small>${esc(u)}</small></div><div class="fr-rb">${bar}</div><div><span class="pill ${cls}">${st || 'n/a'}</span></div></div>`;
+}
+function frBars(ch, items) {
+  const pts = items.filter(x => x.v != null), vals = [ch, ...pts.map(x => x.v)];
+  if (!pts.length) return '';
+  const max = Math.ceil((Math.max(...vals) + 5) / 10) * 10, min = Math.max(0, Math.floor((Math.min(...vals) - 5) / 10) * 10), pos = v => ((v - min) / (max - min) * 100).toFixed(1);
+  return `<div class="fr-axis"><div class="fr-axis-line"></div><div class="fr-axis-ch" style="left:${pos(ch)}%"><span>Chronological ${ch}</span></div>` +
+    pts.map((x, i) => `<div class="fr-axis-pt p${i}" style="left:${pos(x.v)}%"><span>${esc(x.l)} ${(+x.v).toFixed(1)}</span></div>`).join('') + `<div class="fr-amin">${min}</div><div class="fr-amax">${max}</div></div>`;
+}
+function frEgfr(v) {
+  const st = [['G5', 0, 15, '#7A1F2E'], ['G4', 15, 30, '#C93A50'], ['G3b', 30, 45, '#E0703A'], ['G3a', 45, 60, '#E9A23B'], ['G2', 60, 90, '#7FBF6A'], ['G1', 90, 999, '#22895F']];
+  return '<div class="fr-stage">' + st.map(s => `<div style="background:${s[3]}" class="${v >= s[1] && v < s[2] ? 'on' : ''}">${s[0]}${v >= s[1] && v < s[2] ? ' (you)' : ''}</div>`).join('') + '</div>';
+}
+const FR_TXT = {
+  high: ['Why it may be high', 'What it can lead to', 'How to bring it back to normal'],
+  low: ['Why it may be low', 'What it can lead to', 'How to bring it back to normal'],
+  normal: [null, null, 'How to keep it healthy'], unknown: [null, null, 'General guidance']};
+function frDetail(e, age, gender, det, meta, pending) {
+  const ref = refFor(e.k, age, gender), local = ref ? judge(e.v, ref.range) : null;
+  const st = (meta && meta.status) || (local ? local.toLowerCase() : 'unknown');
+  const d = det || {}, T = FR_TXT[st] || FR_TXT.unknown;
+  const ul = (t, a) => t && a && a.length ? `<div class="fr-dcol"><h5>${esc(t)}</h5><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+  let body = '';
+  if (det) body = `${d.what_it_is ? `<p><b>What it is:</b> ${esc(d.what_it_is)}</p>` : ''}${d.meaning ? `<p><b>Your result:</b> ${esc(d.meaning)}</p>` : ''}
+    <div class="fr-dcols">${ul(T[0], d.possible_causes)}${ul(T[1], d.possible_risks)}${ul(T[2], d.how_to_normalize)}</div>${d.see_doctor_if ? `<p class="sub"><b>See a doctor if:</b> ${esc(d.see_doctor_if)}</p>` : ''}`;
+  else body = `<p class="sub">${pending ? '<span class="spinner"></span> Writing details...' : 'Detailed explanation is not available for this entry.'}</p>`;
+  return {st, html: `<div class="fr-bm ${st}">${frRow(e, age, gender)}<div class="fr-bm-body">${body}</div></div>`};
+}
+function renderFull(D) {
+  const p = D.patient, age = p.age, items = D.assessments || [], entered = D.entered || [];
+  const run = id => { const i = items.find(x => x.id === id && x.status === 'done'); return i ? i.run : null; };
+  const meta = [p.gender ? pretty(p.gender) : '', p.height ? p.height + ' cm' : '', p.weight ? p.weight + ' kg' : '', 'Report date ' + new Date(D.created || Date.now()).toLocaleDateString()].filter(Boolean).join(', ');
+  let h = `<div class="fr-head"><div><div class="fr-name">${esc(p.id)}</div><div class="fr-meta">${esc(meta)}</div><div class="fr-dept">${esc(D.deptLabel || '')} report</div></div><div class="fr-age"><div class="fr-age-v">${age}</div><div class="fr-age-l">Chronological age</div></div></div>`;
+  const det = (D.details || {}).details || {}, dm = (D.details || {}).meta || {};
+  const cards = entered.map(e => ({e, ...frDetail(e, age, p.gender, det[e.k], dm[e.k], D.running && !D.details && !D.detailsErr)}));
+  const order = {high: 0, low: 0, unknown: 2, normal: 1};
+  cards.sort((a, b) => order[a.st] - order[b.st]);
+  const cnt = st => cards.filter(c => c.st === st).length;
+  const attn = cards.filter(c => c.st === 'high' || c.st === 'low');
+  h += `<section class="fr-sec"><h3>${esc(D.deptLabel || 'Department')} overview</h3><div class="fr-sum"><span class="pill badc">${cnt('high')} high</span><span class="pill badc">${cnt('low')} low</span><span class="pill good">${cnt('normal')} normal</span><span class="pill mid">${cnt('unknown')} no range</span></div>` +
+    (attn.length ? `<p>Needs attention: ${attn.map(c => `<span class="chip"><b>${esc(c.e.l)}</b> ${c.st}</span>`).join(' ')}</p>` : '<p class="sub">No marker is outside its reference range.</p>') + '</section>';
+  if (D.detailsErr) h += `<div class="err">${esc(D.detailsErr)}</div>`;
+  const sec = (title, list) => list.length ? `<section class="fr-sec"><h3>${title}</h3>${list.map(c => c.html).join('')}</section>` : '';
+  h += sec('Needs attention: details and how to normalize', attn) + sec('Within the normal range', cards.filter(c => c.st === 'normal')) + sec('No reference range available', cards.filter(c => c.st === 'unknown'));
+  // scores
+  const eg = run('neph.ckd.egfr_ckdepi_2021'), ho = run('endo.diabetes.homa_ir');
+  if (eg || ho) {
+    h += '<section class="fr-sec"><h3>Kidney and metabolic scores</h3><div class="fr-scores">';
+    if (eg) { const x = eg.result || {}; h += `<div class="fr-card"><div class="fr-l">eGFR (CKD-EPI 2021)</div><div class="fr-bv">${x.egfr_ml_min_1_73m2}<small> mL/min/1.73m2</small></div>${frEgfr(x.egfr_ml_min_1_73m2)}${x.kdigo_gfr_category ? `<p class="sub">KDIGO GFR category <b>${esc(x.kdigo_gfr_category)}</b>. Staging chronic kidney disease also needs albuminuria and a repeat test.</p>` : ''}</div>`; }
+    if (ho) h += `<div class="fr-card"><div class="fr-l">HOMA-IR (calculated)</div><div class="fr-bv">${(ho.result || {}).homa_ir}</div><p class="sub">From fasting glucose and insulin. No diagnostic cut-off is applied; thresholds vary by population.</p></div>`;
+    h += '</div></section>';
+  }
+  const panels = items.filter(i => i.status === 'done' && (i.run.output_type === 'lab_panel'));
+  if (panels.length) h += '<section class="fr-sec"><h3>Panels reviewed</h3><div class="fr-chips">' + panels.map(i => { const s = (i.run.result || {}).summary || {};
+    return `<div class="fr-pchip"><b>${esc(i.name)}</b><span>${esc(s.present)} present${s.out_of_range ? `, <em>${esc(s.out_of_range)} outside range</em>` : ', all in range'}</span></div>`; }).join('') + '</div></section>';
+  const lim = [...new Set(items.filter(i => i.status === 'done').flatMap(i => i.run.limitations || []))];
+  h += `<section class="fr-sec"><h3>Limitations</h3>${lim.length ? `<ul class="clean">${lim.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}<div class="fr-disc"><b>Not a diagnosis.</b> This report explains the values provided against general reference ranges. Causes and steps are general education, not medical advice. Discuss results with a qualified healthcare professional before making health decisions.</div></section>`;
+  return h;
+}
+async function runFull(c) {
+  const out = $('#labResults');
+  const D = {patient: c.patient, deptLabel: c.deptLabel, entered: c.entered, assessments: [], details: null, detailsErr: null, running: true, created: Date.now()};
+  const draw = () => { $('#fullBox').innerHTML = renderFull(D); };
+  out.innerHTML = `<div class="actions noprint" style="justify-content:flex-end;margin-bottom:10px"><button type="button" class="btn ghost" data-print>Print report</button><button type="button" class="btn" data-download>Download report</button></div><div class="rpt" data-name="${esc(c.patient.id)}_full-report"><div class="card" id="fullCard"><div id="fullBox"></div></div></div>`;
+  draw();
+  const pA = settle(runAssessments({...c.ctx, always: ['neph.ckd.egfr_ckdepi_2021', 'endo.diabetes.homa_ir']})).then(r => { if (r.ok) D.assessments = r.v; draw(); });
+  const pD = settle(post('/api/biomarker-details', c.insightBody)).then(r => { if (r.ok) D.details = r.v; else D.detailsErr = 'Biomarker details unavailable: ' + r.e; draw(); });
+  await Promise.all([pA, pD]);
+  D.running = false; draw();
+  try {
+    await post('/api/history', {kind: 'full', patient: c.patient, department: c.dept, department_label: c.deptLabel, ages: {}, entered: c.entered, assessments: D.assessments, details: D.details});
+    $('#labBusy').textContent = 'Saved to History.';
+  } catch (e) { $('#labBusy').textContent = 'Could not save to History: ' + e.message; }
+}
+window.addEventListener('afterprint', () => document.body.classList.remove('print-full'));
+
+/* ---------- download / print ---------- */
+function downloadHtml(inner, name) {
+  const css = document.querySelector('style').textContent, now = new Date();
+  const doc = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MedAI report - ${esc(name)}</title><style>${css}</style></head><body><main style="max-width:1100px;margin:0 auto;padding:20px 16px"><p class="sub">MedAI Suite report, downloaded ${esc(now.toLocaleString())}. Not a diagnosis. Use your browser's Print to save as PDF.</p>${inner}</main></body></html>`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([doc], {type: 'text/html'}));
+  a.download = ('MedAI_' + name + '_' + now.toISOString().slice(0, 10) + '.html').replace(/[^\w.-]+/g, '_'); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+document.addEventListener('click', ev => {
+  const dl = ev.target.closest('[data-download]'), pr = ev.target.closest('[data-print]');
+  const box = (dl || pr) && (dl || pr).closest('.tab, #histDetail') && ((dl || pr).closest('#histDetail, #labResults, .tab') || document).querySelector('.rpt');
+  if (dl && box) { const c = box.cloneNode(true); c.querySelectorAll('.noprint').forEach(n => n.remove()); downloadHtml(c.innerHTML, box.dataset.name || 'report'); }
+  if (pr && box) { document.body.classList.add('print-full'); window.print(); }
+});
+
+/* ---------- history tab ---------- */
+async function loadHistory() {
+  const box = $('#histList'), pid = $('#histPatient').value.trim();
+  box.innerHTML = '<span class="spinner"></span>';
+  try {
+    const r = await api('/api/history' + (pid ? '?patient_id=' + encodeURIComponent(pid) : ''));
+    const rows = r.entries || [];
+    box.innerHTML = rows.length ? `<div class="tbl"><table><thead><tr><th>Date</th><th>Patient</th><th>Type</th><th>Department</th><th>Biological age</th><th>Markers</th><th></th></tr></thead><tbody>${rows.map(e => {
+      const a = e.ages || {}, ba = [['Bio age', bioAge(a)], ['Pheno', a.pa]].filter(x => x[1] != null).map(x => `${x[0]} ${(+x[1]).toFixed(1)}`).join(' | ') || '-';
+      return `<tr><td>${esc(new Date(e.created_at).toLocaleString())}</td><td>${esc((e.patient || {}).id)} <span class="sub">(${esc((e.patient || {}).age)}y, ${esc((e.patient || {}).gender)})</span></td><td>${e.kind === 'full' ? 'Full report' : 'Analysis'}</td><td>${esc(e.department_label || e.department)}</td><td>${esc(ba)}</td><td>${esc(e.entered_count)}</td>
+        <td style="white-space:nowrap"><button class="btn ghost" data-view="${esc(e.id)}">View</button> <button class="btn ghost" data-dl="${esc(e.id)}">Download</button> <button class="btn ghost" data-del="${esc(e.id)}">Delete</button></td></tr>`; }).join('')}</tbody></table></div>`
+      : '<p class="sub">No saved analyses yet. Run an analysis in the Lab Report Analysis tab and it is saved here automatically.</p>';
+  } catch (e) { box.innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+function historyHtml(e) {
+  const p = e.patient || {}, a = e.ages || {};
+  if (e.kind === 'full') return `<div class="card">${renderFull({patient: p, deptLabel: e.department_label, entered: e.entered, assessments: e.assessments, details: e.details, created: e.created_at})}</div>`;
+  const A = {xa: a.xa, va: a.va, pa: a.pa};
+  return `<div class="card"><h2>${esc(p.id)} - ${esc(e.department_label || e.department)}</h2><p class="sub">${esc(new Date(e.created_at).toLocaleString())} | age ${esc(p.age)}, ${esc(p.gender)}${p.height ? ', ' + esc(p.height) + ' cm' : ''}${p.weight ? ', ' + esc(p.weight) + ' kg' : ''}</p>
+    <div class="ages">${agesHtml(A, p.age)}</div></div>` + biomarkerTable(e.entered || [], p.age, p.gender) +
+    
+    (e.insight ? `<div class="card">${renderInsight(e.insight)}</div>` : '');
+}
+async function viewHistory(id) {
+  const d = $('#histDetail'); d.innerHTML = '<span class="spinner"></span>';
+  try {
+    const e = await api('/api/history/' + encodeURIComponent(id));
+    d.innerHTML = `<div class="actions noprint" style="justify-content:flex-end;margin-bottom:10px"><button type="button" class="btn ghost" data-print>Print report</button><button type="button" class="btn" data-download>Download report</button></div><div class="rpt" data-name="${esc((e.patient || {}).id)}_${e.kind === 'full' ? 'full-report' : 'analysis'}">${historyHtml(e)}</div>`;
+    d.scrollIntoView({behavior: 'smooth'});
+  } catch (err) { d.innerHTML = `<div class="err">${esc(err.message)}</div>`; }
+}
+$('#histList').onclick = async ev => {
+  const v = ev.target.closest('[data-view]'), x = ev.target.closest('[data-del]'), dl = ev.target.closest('[data-dl]');
+  if (v) viewHistory(v.dataset.view);
+  if (dl) { dl.disabled = true; try { const e = await api('/api/history/' + encodeURIComponent(dl.dataset.dl)); downloadHtml(historyHtml(e), `${(e.patient || {}).id}_${e.kind === 'full' ? 'full-report' : 'analysis'}`); } catch (err) { alert(err.message); } dl.disabled = false; }
+  if (x && confirm('Delete this saved analysis?')) { try { await api('/api/history/' + encodeURIComponent(x.dataset.del), {method: 'DELETE'}); $('#histDetail').innerHTML = ''; loadHistory(); } catch (e) { alert(e.message); } }
+};
+$('#histRefresh').onclick = loadHistory; $('#histPatient').onkeydown = e => { if (e.key === 'Enter') loadHistory(); };
 function ageCard(label, v, chrono) {
   let d = '';
   if (chrono != null) { const diff = v - chrono, cls = diff <= -1 ? 'good' : diff < 2 ? 'mid' : 'badc';

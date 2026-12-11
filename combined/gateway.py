@@ -40,6 +40,12 @@ except Exception as _exc:  # keep legacy routes working even if v2 fails to impo
     print(f"[gateway] medai v2 API not mounted: {_exc!r}")
 
 
+from extract import router as extract_router  # noqa: E402
+app.include_router(extract_router)
+from history import router as history_router  # noqa: E402
+app.include_router(history_router)
+
+
 def down(name: str, exc: Exception) -> JSONResponse:
     return JSONResponse(
         status_code=503,
@@ -82,9 +88,19 @@ async def chat_proxy(path: str, request: Request):
     return await forward("chat", request.method, "/" + path, request=request)
 
 
+@app.get("/api/departments")
+async def departments():
+    return await forward("insight", "GET", "/departments")
+
+
 @app.post("/api/insight")
 async def insight(request: Request):
     return await forward("insight", "POST", "/predict", request=request)
+
+
+@app.post("/api/biomarker-details")
+async def biomarker_details(request: Request):
+    return await forward("insight", "POST", "/biomarker-details", request=request)
 
 
 @app.post("/api/bioage/xgb")

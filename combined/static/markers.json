@@ -1,0 +1,482 @@
+[
+ {
+  "key": "urea",
+  "label": "Urea",
+  "unit": "mg/dL"
+ },
+ {
+  "key": "creatinine",
+  "label": "Creatinine",
+  "unit": "mg/dL"
+ },
+ {
+  "key": "uric_acid",
+  "label": "Uric acid",
+  "unit": "mg/dL"
+ },
+ {
+  "key": "calcium",
+  "label": "Calcium",
+  "unit": "mg/dL"
+ },
+ {
+  "key": "phosphorus",
+  "label": "Phosphorus",
+  "unit": "mg/dL"
+ },
+ {
+  "key": "sodium",
+  "label": "Sodium",
+  "unit": "mmol/L"
+ },
+ {
+  "key": "potassium",
+  "label": "Potassium",
+  "unit": "mmol/L"
+ },
+ {
+  "key": "chloride",
+  "label": "Chloride",
+  "unit": "mmol/L"
+ },
+ {
+  "key": "amylase",
+  "label": "Amylase",
+  "unit": "U/L"
+ },
+ {
+  "key": "lipase",
+  "label": "Lipase",
+  "unit": "U/L"
+ },
+ {
+  "key": "bicarbonate",
+  "label": "Bicarbonate",
+  "unit": "mmol/L"
+ },
+ {
+  "key": "egfr",
+  "label": "eGFR",
+  "unit": "mL/min/1.73m2"
+ },
+ {
+  "key": "serum_osmolality",
+  "label": "Serum Osmolality",
+  "unit": "mmol/kg"
+ },
+ {
+  "key": "ionized_calcium",
+  "label": "Ionized Calcium",
+  "unit": "mmol/L"
+ },
+ {
+  "key": "wbc",
+  "label": "WBC",
+  "unit": "10^3/uL"
+ },
+ {
+  "key": "hemoglobin",
+  "label": "Hemoglobin",
+  "unit": "g/dL"
+ },
+ {
+  "key": "mcv",
+  "label": "MCV",
+  "unit": "fL"
+ },
+ {
+  "key": "rdw",
+  "label": "RDW",
+  "unit": "%"
+ },
+ {
+  "key": "lymphocytes",
+  "label": "Lymphocytes",
+  "unit": "%"
+ },
+ {
+  "key": "fasting_blood_sugar",
+  "label": "Fasting glucose",
+  "unit": "mg/dL"
+ },
+ {
+  "key": "hb1ac",
+  "label": "HbA1c",
+  "unit": "%"
+ },
+ {
+  "key": "insulin",
+  "label": "Insulin",
+  "unit": "uIU/mL"
+ },
+ {
+  "key": "c_peptide",
+  "label": "C-Peptide",
+  "unit": "ng/mL"
+ },
+ {
+  "key": "homa_ir",
+  "label": "HOMA-IR",
+  "unit": ""
+ },
+ {
+  "key": "total_cholesterol",
+  "label": "Total cholesterol",
+  "unit": "mg/dL"
+ },
+ {
+  "key": "ldl",
+  "label": "LDL",
+  "unit": "mg/dL"
+ },
+ {
+  "key": "hdl",
+  "label": "HDL",
+  "unit": "mg/dL"
+ },
+ {
+  "key": "cholesterol_hdl_ratio",
+  "label": "Cholesterol/HDL Ratio",
+  "unit": ""
+ },
+ {
+  "key": "triglycerides",
+  "label": "Triglycerides",
+  "unit": "mg/dL"
+ },
+ {
+  "key": "apo_a1",
+  "label": "Apo A-1",
+  "unit": "umol/L"
+ },
+ {
+  "key": "apo_b",
+  "label": "Apo B",
+  "unit": "mg/dL"
+ },
+ {
+  "key": "apo_ratio",
+  "label": "Apo B : Apo A-1 ratio",
+  "unit": ""
+ },
+ {
+  "key": "albumin",
+  "label": "Albumin",
+  "unit": "g/dL"
+ },
+ {
+  "key": "total_protein",
+  "label": "Total Protein",
+  "unit": "g/dL"
+ },
+ {
+  "key": "alt",
+  "label": "ALT",
+  "unit": "U/L"
+ },
+ {
+  "key": "ast",
+  "label": "AST",
+  "unit": "U/L"
+ },
+ {
+  "key": "alp",
+  "label": "Alkaline phosphatase",
+  "unit": "U/L"
+ },
+ {
+  "key": "ggt",
+  "label": "GGT",
+  "unit": "U/L"
+ },
+ {
+  "key": "ld",
+  "label": "LDH",
+  "unit": "U/L"
+ },
+ {
+  "key": "globulin",
+  "label": "Globulin",
+  "unit": "g/dL"
+ },
+ {
+  "key": "albumin_globulin_ratio",
+  "label": "Albumin/Globulin Ratio",
+  "unit": ""
+ },
+ {
+  "key": "magnesium",
+  "label": "Magnesium",
+  "unit": "mg/dL"
+ },
+ {
+  "key": "total_bilirubin",
+  "label": "Total Bilirubin",
+  "unit": "mg/dL"
+ },
+ {
+  "key": "direct_bilirubin",
+  "label": "Direct Bilirubin",
+  "unit": "mg/dL"
+ },
+ {
+  "key": "indirect_bilirubin",
+  "label": "Indirect Bilirubin",
+  "unit": "mg/dL"
+ },
+ {
+  "key": "ammonia",
+  "label": "Ammonia (NH3)",
+  "unit": "ug/dL"
+ },
+ {
+  "key": "hs_crp",
+  "label": "hs-CRP",
+  "unit": "mg/L"
+ },
+ {
+  "key": "ck",
+  "label": "Creatine Kinase",
+  "unit": "U/L"
+ },
+ {
+  "key": "ck_mb",
+  "label": "CK-MB",
+  "unit": "ng/mL"
+ },
+ {
+  "key": "homocysteine",
+  "label": "Homocysteine",
+  "unit": "umol/L"
+ },
+ {
+  "key": "zinc",
+  "label": "Zinc",
+  "unit": "ug/dL"
+ },
+ {
+  "key": "copper",
+  "label": "Copper",
+  "unit": "ug/dL"
+ },
+ {
+  "key": "selenium",
+  "label": "Selenium",
+  "unit": "ug/L"
+ },
+ {
+  "key": "iron",
+  "label": "Iron",
+  "unit": "ug/dL"
+ },
+ {
+  "key": "tibc",
+  "label": "TIBC",
+  "unit": "ug/dL"
+ },
+ {
+  "key": "transferrin",
+  "label": "Transferrin",
+  "unit": "mg/dL"
+ },
+ {
+  "key": "vitamin_d",
+  "label": "Vitamin D",
+  "unit": "ng/mL"
+ },
+ {
+  "key": "vitamin_b12",
+  "label": "Vitamin B12",
+  "unit": "pg/mL"
+ },
+ {
+  "key": "total_testosterone",
+  "label": "Total Testosterone",
+  "unit": "ng/dL"
+ },
+ {
+  "key": "free_testosterone",
+  "label": "Free Testosterone",
+  "unit": "pg/mL"
+ },
+ {
+  "key": "estrogen",
+  "label": "Estrogen / Estradiol",
+  "unit": "pg/mL"
+ },
+ {
+  "key": "progesterone",
+  "label": "Progesterone",
+  "unit": "ng/mL"
+ },
+ {
+  "key": "dhea_s",
+  "label": "DHEA-S",
+  "unit": "ug/dL"
+ },
+ {
+  "key": "shbg",
+  "label": "SHBG",
+  "unit": "nmol/L"
+ },
+ {
+  "key": "lh",
+  "label": "LH",
+  "unit": "mIU/mL"
+ },
+ {
+  "key": "fsh",
+  "label": "FSH",
+  "unit": "mIU/mL"
+ },
+ {
+  "key": "tsh",
+  "label": "TSH",
+  "unit": "uIU/mL"
+ },
+ {
+  "key": "free_t3",
+  "label": "Free T3",
+  "unit": "pg/mL"
+ },
+ {
+  "key": "free_t4",
+  "label": "Free T4",
+  "unit": "ng/dL"
+ },
+ {
+  "key": "total_t3",
+  "label": "Total T3",
+  "unit": "ng/mL"
+ },
+ {
+  "key": "total_t4",
+  "label": "Total T4",
+  "unit": "ug/dL"
+ },
+ {
+  "key": "reverse_t3",
+  "label": "Reverse T3",
+  "unit": "ng/dL"
+ },
+ {
+  "key": "tpo_ab",
+  "label": "TPO antibodies",
+  "unit": "IU/mL"
+ },
+ {
+  "key": "tg_ab",
+  "label": "Thyroglobulin antibodies",
+  "unit": "IU/mL"
+ },
+ {
+  "key": "cortisol",
+  "label": "Cortisol",
+  "unit": "ug/dL"
+ },
+ {
+  "key": "acth",
+  "label": "ACTH",
+  "unit": "pg/mL"
+ },
+ {
+  "key": "igf1",
+  "label": "IGF-1",
+  "unit": "ng/mL"
+ },
+ {
+  "key": "leptin",
+  "label": "Leptin",
+  "unit": "ng/mL"
+ },
+ {
+  "key": "adiponectin",
+  "label": "Adiponectin",
+  "unit": "ug/mL"
+ },
+ {
+  "key": "ca125",
+  "label": "CA125",
+  "unit": "U/mL"
+ },
+ {
+  "key": "ca15_3",
+  "label": "CA15-3",
+  "unit": "U/mL"
+ },
+ {
+  "key": "ca19_9",
+  "label": "CA19-9",
+  "unit": "U/mL"
+ },
+ {
+  "key": "psa",
+  "label": "PSA",
+  "unit": "ng/mL"
+ },
+ {
+  "key": "cea",
+  "label": "CEA",
+  "unit": "ng/mL"
+ },
+ {
+  "key": "calcitonin",
+  "label": "Calcitonin",
+  "unit": "pg/mL"
+ },
+ {
+  "key": "afp",
+  "label": "AFP",
+  "unit": "ng/mL"
+ },
+ {
+  "key": "tnf",
+  "label": "TNF",
+  "unit": "pg/mL"
+ },
+ {
+  "key": "ige",
+  "label": "IgE",
+  "unit": "IU/mL"
+ },
+ {
+  "key": "igg",
+  "label": "IgG",
+  "unit": "g/L"
+ },
+ {
+  "key": "anti_ccp",
+  "label": "Anti-CCP",
+  "unit": "U/mL"
+ },
+ {
+  "key": "dsdna",
+  "label": "dsDNA",
+  "unit": "U/mL"
+ },
+ {
+  "key": "ssa_ssb",
+  "label": "SSA/SSB",
+  "unit": "U/mL"
+ },
+ {
+  "key": "rnp",
+  "label": "RNP",
+  "unit": "AU/mL"
+ },
+ {
+  "key": "sm_antibodies",
+  "label": "Sm Antibodies",
+  "unit": "index"
+ },
+ {
+  "key": "anca",
+  "label": "ANCA",
+  "unit": "IU/mL"
+ },
+ {
+  "key": "il6",
+  "label": "IL-6",
+  "unit": "pg/mL"
+ }
+]

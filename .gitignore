@@ -9,6 +9,7 @@
 
 # --- Patient / runtime data ---
 medai/data/
+combined/data/
 ProWellChatDoc/data/
 **/patients/
 DocAva/apps/backend/audios/
