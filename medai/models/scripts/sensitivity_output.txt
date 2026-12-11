@@ -1,0 +1,58 @@
+Linear raw-unit slopes (years per unit):
+  Albumin_gL: -0.3339
+  Creatinine_umolL: +0.1194
+  Glucose_mmolL: +2.0404
+  CRP_mg_dL: +0.2290
+  Lymphocyte_percent: -0.1205
+  MCV_fL: +0.3932
+  RDW_percent: +3.4608
+  ALKP_U_L: +0.0359
+  WBC_10_9_L: +0.7785
+  ChronicAge: +0.7716
+  intercept raw: -82.51034243445275
+
+Baseline healthy 50y (CRP 1 mg/L = 0.1 mg/dL): ['45.1', '44.6']
+
+Age sweep (healthy labs): age | linear | xgb
+  20 | 22.0 | 19.0
+  30 | 29.7 | 30.0
+  40 | 37.4 | 37.1
+  50 | 45.1 | 44.6
+  60 | 52.8 | 54.8
+  70 | 60.5 | 63.4
+  80 | 68.2 | 71.7
+  90 | 76.0 | 76.1
+
+Per-feature perturbation at age 50 (delta vs baseline): feature, low->(lin,xgb), high->(lin,xgb)
+  alb | 35: lin +3.0, xgb +3.8 | 50: lin -2.0, xgb -1.6
+  cr | 50: lin -3.6, xgb -2.7 | 150: lin +8.4, xgb +4.1
+  glu | 4.0: lin -2.0, xgb -1.8 | 11.0: lin +12.2, xgb +14.2
+  crp | 0.3: lin -0.0, xgb +0.0 | 30: lin +0.7, xgb +2.1
+  ly | 15: lin +1.8, xgb +2.8 | 45: lin -1.8, xgb -0.9
+  mcv | 80: lin -3.9, xgb -2.4 | 100: lin +3.9, xgb +4.0
+  rdw | 11.5: lin -5.2, xgb -5.7 | 17: lin +13.8, xgb +8.3
+  alp | 40: lin -1.1, xgb -0.6 | 150: lin +2.9, xgb +0.7
+  wbc | 3.5: lin -1.9, xgb -0.9 | 12: lin +4.7, xgb +3.7
+
+CRP unit test (CRP true 5 mg/L):
+  linear crp_mgdl=0.5 (correct mg/dL): 45.2  crp_mgdl=5 (mg/L entered): 46.2  crp=50: 56.5
+  xgb lncrp=ln(0.5)=-0.69: 44.6  lncrp=ln(5): 46.9  raw 5 (no log): 46.9  lncrp=0: 44.6
+
+Extremes:
+  all-zero-ish: lin -40.1, xgb 36.0
+  very sick 50y: lin 147.4, xgb 72.5
+  unit error albumin g/dL 4.4: lin 58.3, xgb 48.4
+  unit error glucose mg/dL 90: lin 218.5, xgb 59.3
+  unit error creat mg/dL 0.9: lin 35.7, xgb 40.7
+  age 5: lin 10.4, xgb 19.0
+  age 120: lin 99.1, xgb 76.1
+  age -10 (linear accepts): lin -1.2, xgb 19.0
+
+Synthetic patients comparison:
+  A healthy 35F: chron 35 | linear 26.6 | xgb 26.1 | diff +0.5
+  B avg 55M: chron 55 | linear 52.3 | xgb 53.6 | diff -1.3
+  C diabetic 62: chron 62 | linear 76.0 | xgb 79.4 | diff -3.4
+  D frail 78: chron 78 | linear 98.9 | xgb 95.8 | diff +3.1
+  E fit 70: chron 70 | linear 58.1 | xgb 60.8 | diff -2.7
+
+NaN handling: xgb with lncrp=NaN -> 46.947349548339844

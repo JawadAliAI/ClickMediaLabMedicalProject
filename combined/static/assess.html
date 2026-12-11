@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedAI Assessment Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/assess.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="hero-top">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>MedAI</a>
+    <nav aria-label="Main">
+      <a href="/">Suite home</a>
+      <a href="/static/assess.html" aria-current="page">Assessments</a>
+      <button type="button" id="chatToggle" class="nav-cta" aria-expanded="false" aria-controls="chatPanel">Ask Medical AI</button>
+    </nav>
+  </div>
+  <div class="hero-body">
+    <h1>Your lab results, read against the right reference range</h1>
+    <p>Upload a report or type values in. Every marker shows its unit, its normal range for your age and sex, and where your value sits. Then run a validated model or formula.</p>
+    <svg class="hero-strip" viewBox="0 0 640 70" role="img" aria-label="Illustration: a value marked inside the normal band of a reference range">
+      <rect x="0" y="26" width="640" height="18" rx="9" fill="rgba(255,255,255,.14)"/>
+      <rect x="170" y="26" width="300" height="18" rx="4" fill="rgba(124,224,182,.55)"/>
+      <line x1="170" y1="16" x2="170" y2="54" stroke="rgba(255,255,255,.5)" stroke-dasharray="3 3"/>
+      <line x1="470" y1="16" x2="470" y2="54" stroke="rgba(255,255,255,.5)" stroke-dasharray="3 3"/>
+      <circle class="hero-dot" cx="352" cy="35" r="11" fill="#fff"/>
+      <text x="170" y="68" fill="rgba(255,255,255,.75)" font-size="12" text-anchor="middle">low</text>
+      <text x="470" y="68" fill="rgba(255,255,255,.75)" font-size="12" text-anchor="middle">high</text>
+    </svg>
+  </div>
+  <ol class="stepper" id="stepper" aria-label="Progress">
+    <li data-step="1"><span class="num">1</span>Patient</li>
+    <li data-step="2"><span class="num">2</span>Upload or enter</li>
+    <li data-step="3"><span class="num">3</span>Assess</li>
+    <li data-step="4"><span class="num">4</span>Results</li>
+  </ol>
+</header>
+
+<main id="main">
+  <div id="globalMsg" role="alert" aria-live="assertive"></div>
+
+  <section class="panel" aria-labelledby="h-session" id="sec-patient">
+    <div class="panel-head"><h2 id="h-session">Patient</h2></div>
+    <div id="sessionNone">
+      <p class="sub">Start a private session. The access key stays in this browser only.</p>
+      <form id="createForm" class="inline-form">
+        <div class="field grow"><label for="displayName">Display name</label>
+          <input id="displayName" required maxlength="80" autocomplete="off" placeholder="e.g. Demo patient"></div>
+        <button class="btn" type="submit">Start session</button>
+      </form>
+    </div>
+    <div id="sessionActive" hidden>
+      <div class="who"><span class="avatar" aria-hidden="true" id="avatar"></span><div><b id="pidName"></b><div class="muted small" id="pidLabel"></div></div>
+        <button type="button" class="link" id="endSession">End session</button></div>
+      <form id="profileForm">
+        <div class="grid g4">
+          <div class="field"><label for="pf_age">Age</label><div class="inwrap"><input id="pf_age" type="number" min="0" max="120" step="1"><span class="suffix">years</span></div></div>
+          <div class="field"><label for="pf_sex">Sex</label><select id="pf_sex"><option value="">Not specified</option><option value="male">Male</option><option value="female">Female</option></select></div>
+          <div class="field"><label for="pf_height">Height</label><div class="inwrap"><input id="pf_height" type="number" min="30" max="260" step="0.1"><span class="suffix">cm</span></div></div>
+          <div class="field"><label for="pf_weight">Weight</label><div class="inwrap"><input id="pf_weight" type="number" min="1" max="400" step="0.1"><span class="suffix">kg</span></div></div>
+        </div>
+        <div class="actions"><button class="btn ghost" type="submit">Save profile</button><span id="profileMsg" class="muted" aria-live="polite"></span></div>
+      </form>
+    </div>
+  </section>
+
+  <div id="workspace" hidden>
+    <section class="panel" aria-labelledby="h-upload" id="sec-upload">
+      <div class="panel-head"><h2 id="h-upload">Upload a report</h2><span class="muted small">PDF, PNG, JPG, CSV or XLSX</span></div>
+      <div id="dropZone" class="drop" tabindex="0" role="button" aria-describedby="dropHint">
+        <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b>Drop a lab report here</b>
+        <span id="dropHint" class="muted small">or press Enter to choose a file. You'll review every value before it's used.</span>
+      </div>
+      <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.csv,.xlsx" hidden>
+      <div id="uploadStatus" aria-live="polite"></div>
+      <div id="reviewWrap" hidden>
+        <h3>Check the values we read</h3>
+        <div class="tbl"><table id="reviewTable">
+          <caption class="sr">Extracted observations awaiting review</caption>
+          <thead><tr><th scope="col"><input type="checkbox" id="selAll" aria-label="Select all"></th><th scope="col">Biomarker</th><th scope="col">Value</th><th scope="col">Unit</th><th scope="col">Reference</th><th scope="col">Confidence</th><th scope="col">Source</th><th scope="col">Action</th></tr></thead>
+          <tbody></tbody></table></div>
+        <div class="actions"><button class="btn" id="confirmSel" type="button">Confirm selected</button><span id="confirmMsg" aria-live="polite" class="muted"></span></div>
+      </div>
+    </section>
+
+    <section class="panel report-cta" aria-labelledby="h-cta">
+      <div>
+        <h2 id="h-cta">Full health report</h2>
+        <p class="sub">Saves every value you entered, runs each assessment that has enough inputs (all three biological-age engines, eGFR, HOMA-IR, lab panels) and adds the AI insight report.</p>
+      </div>
+      <div class="cta-actions">
+        <button type="button" class="btn ghost" data-fill>Fill normal values</button>
+        <button type="button" class="btn big" id="genReport">Generate full report</button>
+      </div>
+      <p id="fillNote" class="fill-note" hidden role="status">Values filled from normal reference ranges; replace with your lab results. <button type="button" class="link" id="clearFilled">Clear filled values</button></p>
+      <p id="fillMsg" class="muted small" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="h-all" id="sec-all">
+      <div class="panel-head"><h2 id="h-all">All biomarkers</h2>
+        <div class="actions" style="margin:0"><input id="bmFilter" type="search" placeholder="Find a biomarker" aria-label="Find a biomarker" style="width:220px"><button type="button" class="btn ghost sm" id="expandAll">Expand all</button></div></div>
+      <p class="sub">Every biomarker we know, grouped by specialty. Enter any you have; they are saved when you save or generate a report.</p>
+      <div id="allBm"></div>
+    </section>
+
+    <section class="panel report" aria-labelledby="h-report" id="reportCard" hidden>
+      <div class="panel-head"><h2 id="h-report" tabindex="-1">Health report</h2><button class="btn ghost sm noprint" id="printReport" type="button">Print report</button></div>
+      <div id="reportBox" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-assess" id="sec-assess">
+      <div class="panel-head"><h2 id="h-assess">Choose an assessment</h2></div>
+      <div id="specCards" class="spec-cards" role="radiogroup" aria-label="Specialty"></div>
+      <div class="grid g2 cascade">
+        <div class="field" id="wrapCond"><label for="selCond">Condition</label><select id="selCond"></select></div>
+        <div class="field" id="wrapAssess"><label for="selAssess">Assessment</label><select id="selAssess"></select></div>
+      </div>
+      <select id="selSpec" hidden aria-hidden="true" tabindex="-1"></select>
+      <div id="assessInfo"></div>
+      <form id="inputsForm" hidden novalidate>
+        <div class="fill-bar">
+          <div><b>Inputs</b><div class="muted small">Values from confirmed reports are filled in for you. Empty fields stay empty.</div></div>
+          <button type="button" class="btn ghost" data-fill>Fill normal values</button>
+        </div>
+        <div id="formSections"></div>
+        <div class="actions"><button class="btn ghost" type="submit">Save values</button><span id="inputsMsg" class="muted" aria-live="polite"></span></div>
+      </form>
+      <div id="eligBox" aria-live="polite"></div>
+      <div class="run-row"><button class="btn big" id="runBtn" type="button" disabled>Run assessment</button></div>
+    </section>
+
+    <section class="panel result-panel" aria-labelledby="h-result" id="resultCard" hidden>
+      <div class="panel-head"><h2 id="h-result" tabindex="-1">Result</h2><button class="btn ghost sm noprint" id="printBtn" type="button">Print report</button></div>
+      <div id="resultBox" aria-live="polite"></div>
+    </section>
+
+    <div class="two noprint">
+      <section class="panel" aria-labelledby="h-avail">
+        <div class="panel-head"><h2 id="h-avail">What you can run</h2><button class="btn ghost sm" id="refreshAvail" type="button">Refresh</button></div>
+        <div id="availBox" aria-live="polite"></div>
+      </section>
+      <section class="panel" aria-labelledby="h-hist">
+        <div class="panel-head"><h2 id="h-hist">History</h2><button class="btn ghost sm" id="refreshHist" type="button">Refresh</button></div>
+        <div id="histBox"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<aside id="chatPanel" class="chat noprint" hidden aria-labelledby="h-chat">
+  <div class="panel-head"><h2 id="h-chat">Ask Medical AI</h2><button type="button" class="link" id="chatClose">Close</button></div>
+  <p class="muted small">Explanations only, not a diagnosis. In an emergency, call your local emergency number.</p>
+  <div id="chatLog" role="log" aria-live="polite"></div>
+  <form id="chatForm" class="chatbar">
+    <label for="chatInput" class="sr">Message</label>
+    <input id="chatInput" autocomplete="off" placeholder="Ask about your results" required>
+    <button class="btn" type="submit">Send</button>
+  </form>
+</aside>
+
+<script src="/static/assess.js"></script>
+</body>
+</html>

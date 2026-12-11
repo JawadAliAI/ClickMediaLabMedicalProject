@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedAI Suite</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14213d;--muted:#5c6b80;--line:#e2e8f0;--pri:#0b6e99;--pri2:#0f8fbf;--ok:#15803d;--okbg:#e8f6ee;--warn:#b45309;--warnbg:#fdf3e4;--bad:#b91c1c;--badbg:#fdecec;--r:14px}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(120deg,#0b4f72,#0b6e99 60%,#119dc4);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;color:var(--pri);font-weight:800;font-size:22px}
+header h1{font-size:19px;margin:0;font-weight:650}header small{opacity:.8;display:block;font-size:12px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;padding:8px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+nav button.active{background:#fff;color:var(--pri);border-color:#fff;font-weight:600}
+main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:22px 18px 70px}
+.tab{display:none}.tab.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 1px 3px rgba(20,33,61,.05);margin-bottom:18px}
+h2{margin:0 0 4px;font-size:20px}h3{margin:18px 0 10px;font-size:16px;color:var(--pri)}
+.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:14px;cursor:pointer;font-weight:600}
+.btn:hover{background:var(--pri2)}.btn.ghost{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+input,select{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:100%;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #9fd3ea;border-color:var(--pri2)}
+label{font-size:12.5px;color:var(--muted);display:block;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 14px}
+legend{font-weight:600;color:var(--pri);padding:0 6px;font-size:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:12.5px;color:var(--muted);background:#f1f6fa;border-left:3px solid var(--pri2);padding:8px 12px;border-radius:6px;margin-top:12px}
+/* chat */
+.chatwrap{display:grid;grid-template-columns:1fr;gap:0;height:calc(100vh - 230px);min-height:420px}
+#chatLog{overflow-y:auto;padding:16px;background:#f8fbfd;border:1px solid var(--line);border-radius:12px 12px 0 0;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:80%;padding:10px 14px;border-radius:14px;line-height:1.5;font-size:14.5px;white-space:pre-wrap;word-wrap:break-word}
+.msg.user{align-self:flex-end;background:var(--pri);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.bot .speak{display:inline-block;margin-top:6px;font-size:12px;color:var(--pri);cursor:pointer;border:0;background:none;padding:0}
+.msg.sys{align-self:center;font-size:12.5px;color:var(--muted);background:none}
+.chatbar{display:flex;gap:8px;padding:10px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;background:#fff}
+.icon{width:42px;flex:none;padding:0;display:grid;place-items:center;font-size:18px}
+.icon.rec{background:var(--bad);animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.6}}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:#9ab;animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes b{50%{transform:translateY(-4px)}}
+/* results */
+.ages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.age{border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;background:#fbfdff}
+.age .v{font-size:36px;font-weight:700;color:var(--pri)}.age .l{color:var(--muted);font-size:13px}
+.delta{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+.good{background:var(--okbg);color:var(--ok)}.mid{background:var(--warnbg);color:var(--warn)}.badc{background:var(--badbg);color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:#f1f6fa;font-weight:600;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+.tbl{overflow-x:auto}
+.pill{padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.sys{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.sysc{border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;line-height:1.5}
+.sysc b{display:block;margin-bottom:6px}
+ul.clean{margin:6px 0;padding-left:20px;line-height:1.6;font-size:14px}
+.err{background:var(--badbg);color:var(--bad);border-radius:10px;padding:10px 14px;font-size:14px;margin:8px 0}
+.spinner{width:18px;height:18px;border:3px solid #cfe6f1;border-top-color:var(--pri);border-radius:50%;animation:s 1s linear infinite;display:inline-block;vertical-align:middle}@keyframes s{to{transform:rotate(360deg)}}
+iframe{width:100%;height:calc(100vh - 260px);min-height:480px;border:1px solid var(--line);border-radius:12px;background:#fff}
+/* status bar */
+#status{position:fixed;bottom:0;left:0;right:0;background:#0f2537;color:#cfe0ec;font-size:12.5px;padding:7px 16px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;z-index:9}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#888}.dot.up{background:#22c55e}.dot.down{background:#ef4444}
+#status a{color:#9fd3ea;cursor:pointer;margin-left:auto}
+@media(max-width:640px){header{padding:12px}nav{margin-left:0;width:100%}nav button{flex:1;padding:8px 6px;font-size:13px}.msg{max-width:92%}main{padding:14px 10px 90px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">+</div>
+  <div><h1>MedAI Suite</h1><small>AI-assisted consultation, lab analysis and biological age</small></div>
+  <nav>
+    <button data-tab="chat" class="active">AI Doctor Chat</button>
+    <button data-tab="lab">Lab Report Analysis</button>
+    <button data-tab="avatar">Avatar Doctor</button>
+    <a href="/static/assess.html" style="background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;text-decoration:none">Assessments</a>
+  </nav>
+</header>
+
+<main>
+<!-- CHAT -->
+<section id="tab-chat" class="tab active">
+  <div class="card" id="nameCard">
+    <h2>Start a consultation</h2>
+    <p class="sub">Enter the patient's name. Conversation history is kept per patient on the chat server.</p>
+    <div class="actions"><input id="nameInput" placeholder="Patient name, e.g. Sarah Khan" style="max-width:340px"><button class="btn" id="startBtn">Start chat</button></div>
+  </div>
+  <div class="card" id="chatCard" style="display:none">
+    <div class="actions" style="justify-content:space-between;margin-bottom:10px">
+      <div><h2 style="display:inline">AI Doctor</h2> <span class="sub" id="who"></span></div>
+      <div class="actions">
+        <label style="margin:0;display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="autoSpeak" style="width:auto"> Read replies aloud</label>
+        <button class="btn ghost" id="summaryBtn">Patient summary</button>
+        <button class="btn ghost" id="clearBtn">Clear history</button>
+        <button class="btn ghost" id="switchBtn">Switch patient</button>
+      </div>
+    </div>
+    <div class="chatwrap">
+      <div><div id="chatLog" style="height:calc(100vh - 330px);min-height:340px"></div>
+      <div class="chatbar">
+        <button class="btn icon" id="micBtn" title="Speak">&#127908;</button>
+        <input id="msgInput" placeholder="Describe your symptoms or ask a question...">
+        <button class="btn" id="sendBtn">Send</button>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LAB -->
+<section id="tab-lab" class="tab">
+  <div class="card">
+    <h2>Lab Report Analysis</h2>
+    <p class="sub">Enter results in the units shown. One submission runs the LLM insight engine and both biological-age models in parallel.</p>
+    <form id="labForm">
+      <fieldset><legend>Patient</legend><div class="grid">
+        <div><label>Patient ID</label><input name="id" value="PT01"></div>
+        <div><label>Age (years)</label><input name="age" type="number" step="1" min="1" max="120" required></div>
+        <div><label>Gender</label><select name="gender"><option value="male">Male</option><option value="female">Female</option></select></div>
+        <div><label>Height (cm)</label><input name="height" type="number" step="any"></div>
+        <div><label>Weight (kg)</label><input name="weight" type="number" step="any"></div>
+      </div></fieldset>
+      <fieldset><legend>Biological-age markers (required)</legend><div class="grid" id="coreGrid"></div></fieldset>
+      <fieldset><legend>Additional markers (optional)</legend><div class="grid" id="extraGrid"></div></fieldset>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="sampleBtn">Load sample values</button>
+        <button type="reset" class="btn ghost">Clear</button>
+        <button type="submit" class="btn" id="analyzeBtn">Analyze report</button>
+        <span id="labBusy"></span>
+      </div>
+      <div class="note"><b>Unit conversions used for the bio-age models:</b> albumin g/dL x 10 = g/L; creatinine mg/dL x 88.42 = umol/L; glucose mg/dL / 18.016 = mmol/L; WBC 10^3/uL = 10^9/L.
+      <b>CRP:</b> entered as hs-CRP in <b>mg/L</b>. Both bio-age models were trained on NHANES/PhenoAge-style data that uses CRP in <b>mg/dL</b>
+      (the XGB service documents <code>lncrp</code> as "natural log of CRP (mg/dL)"), so we send <code>crp_mgdl = CRP_mg/L / 10</code> and <code>lncrp = ln(CRP_mg/L / 10)</code>.
+      Change <code>CRP_LN_DIVISOR</code> in index.html to 1 if your XGB model expects ln(mg/L).</div>
+    </form>
+  </div>
+  <div id="labResults"></div>
+</section>
+
+<!-- AVATAR -->
+<section id="tab-avatar" class="tab">
+  <div class="card">
+    <div class="actions" style="justify-content:space-between;margin-bottom:12px">
+      <div><h2>Avatar Doctor</h2><p class="sub" style="margin:0">Interactive talking-avatar consultation (DocAva frontend).</p></div>
+      <div class="actions"><input id="avatarUrl" style="width:260px"><button class="btn ghost" id="avatarLoad">Load</button><a class="btn" id="avatarOpen" target="_blank" rel="noopener" style="text-decoration:none">Open in new tab</a></div>
+    </div>
+    <iframe id="avatarFrame" allow="camera; microphone; autoplay; clipboard-write" title="Avatar Doctor"></iframe>
+    <div class="note">If the avatar does not appear, make sure the DocAva frontend is running (default <code>npm run dev</code> on port 5173) or use "Open in new tab" (some browsers block microphone access inside frames).</div>
+  </div>
+</section>
+</main>
+
+<div id="status"><b>Services</b><span id="statusItems"><span class="spinner"></span></span><a id="refreshHealth">Refresh</a></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path, opts = {}) {
+  const r = await fetch(path, opts);
+  let body; const ct = r.headers.get('content-type') || '';
+  body = ct.includes('json') ? await r.json() : await r.text();
+  if (!r.ok) { const m = (body && (body.error || body.detail)) || r.statusText; throw new Error(typeof m === 'string' ? m : JSON.stringify(m)); }
+  return body;
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.id === 'tab-' + b.dataset.tab));
+  if (b.dataset.tab === 'avatar' && !$('#avatarFrame').src) loadAvatar();
+});
+
+/* ---------- health ---------- */
+async function health() {
+  try {
+    const h = await api('/api/health');
+    $('#statusItems').innerHTML = Object.values(h.services).map(s =>
+      `<span style="margin-right:14px"><span class="dot ${s.up ? 'up' : 'down'}"></span>${esc(s.label)}: ${s.up ? 'online' : 'offline'}</span>`).join('');
+  } catch { $('#statusItems').innerHTML = '<span><span class="dot down"></span>Gateway unreachable</span>'; }
+}
+$('#refreshHealth').onclick = health; health(); setInterval(health, 15000);
+
+/* ---------- chat ---------- */
+let userId = localStorage.getItem('medai_user') || '';
+const log = $('#chatLog');
+function addMsg(role, text) {
+  const d = document.createElement('div'); d.className = 'msg ' + role; d.textContent = text;
+  if (role === 'bot') { const b = document.createElement('button'); b.className = 'speak'; b.textContent = 'Listen'; b.onclick = () => speak(text); d.appendChild(document.createElement('br')); d.appendChild(b); }
+  log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+}
+function slug(n) { return n.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'guest'; }
+async function startChat(name) {
+  userId = slug(name); localStorage.setItem('medai_user', userId); localStorage.setItem('medai_name', name);
+  $('#nameCard').style.display = 'none'; $('#chatCard').style.display = '';
+  $('#who').textContent = 'Patient: ' + name; log.innerHTML = '';
+  try {
+    const h = await api('/api/chat/chat-history/' + encodeURIComponent(userId));
+    const msgs = h.messages || h.history || h.chat_history || [];
+    msgs.forEach(m => addMsg(m.role === 'user' ? 'user' : 'bot', m.content));
+    if (!msgs.length) addMsg('bot', `Hello ${name}, I'm your AI doctor assistant. How are you feeling today?`);
+  } catch (e) { addMsg('sys', 'Chat service: ' + e.message); }
+}
+$('#startBtn').onclick = () => { const n = $('#nameInput').value.trim(); if (n) startChat(n); };
+$('#nameInput').onkeydown = e => { if (e.key === 'Enter') $('#startBtn').click(); };
+$('#switchBtn').onclick = () => { $('#chatCard').style.display = 'none'; $('#nameCard').style.display = ''; };
+$('#clearBtn').onclick = async () => { try { await api('/api/chat/chat-history/' + encodeURIComponent(userId), {method: 'DELETE'}); log.innerHTML = ''; addMsg('sys', 'History cleared'); } catch (e) { addMsg('sys', e.message); } };
+$('#summaryBtn').onclick = async () => { try { const s = await api('/api/chat/patient-summary/' + encodeURIComponent(userId)); addMsg('sys', ''); log.lastChild.textContent = s.summary || JSON.stringify(s); log.lastChild.style.whiteSpace = 'pre-wrap'; log.lastChild.style.textAlign = 'left'; } catch (e) { addMsg('sys', e.message); } };
+async function send() {
+  const msg = $('#msgInput').value.trim(); if (!msg) return;
+  $('#msgInput').value = ''; addMsg('user', msg); $('#sendBtn').disabled = true;
+  const t = document.createElement('div'); t.className = 'msg bot'; t.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'; log.appendChild(t); log.scrollTop = log.scrollHeight;
+  try {
+    const r = await api('/api/chat/chat', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({message: msg, user_id: userId, language: 'auto'})});
+    t.remove(); addMsg('bot', r.reply || JSON.stringify(r));
+    if ($('#autoSpeak').checked) speak(r.reply);
+  } catch (e) { t.remove(); addMsg('sys', 'Error: ' + e.message); }
+  $('#sendBtn').disabled = false; $('#msgInput').focus();
+}
+$('#sendBtn').onclick = send; $('#msgInput').onkeydown = e => { if (e.key === 'Enter') send(); };
+
+let audio;
+async function speak(text) {
+  if (!text) return;
+  try {
+    const r = await fetch('/api/chat/tts', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text, language_code: 'en'})});
+    if (!r.ok) throw new Error();
+    const blob = await r.blob(); if (audio) audio.pause(); audio = new Audio(URL.createObjectURL(blob)); audio.play();
+  } catch { if ('speechSynthesis' in window) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(text)); } }
+}
+
+/* mic: browser speech recognition, else record WAV and send to server /stt */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, recording = false, wavCtx = null;
+$('#micBtn').onclick = async () => {
+  const btn = $('#micBtn');
+  if (recording) { recording = false; btn.classList.remove('rec'); if (rec) rec.stop(); if (wavCtx) wavCtx.stop(); return; }
+  if (SR) {
+    rec = new SR(); rec.lang = 'en-US'; rec.interimResults = false;
+    rec.onresult = e => { $('#msgInput').value = e.results[0][0].transcript; send(); };
+    rec.onend = () => { recording = false; btn.classList.remove('rec'); };
+    rec.onerror = e => addMsg('sys', 'Mic: ' + e.error);
+    rec.start(); recording = true; btn.classList.add('rec'); return;
+  }
+  try { wavCtx = await recordWav(async blob => {
+    const f = new FormData(); f.append('file', blob, 'audio.wav');
+    try { const r = await api('/api/chat/stt', {method: 'POST', body: f}); $('#msgInput').value = r.transcript || ''; if (r.transcript) send(); }
+    catch (e) { addMsg('sys', 'Speech-to-text: ' + e.message); }
+  }); recording = true; btn.classList.add('rec'); } catch (e) { addMsg('sys', 'Microphone unavailable: ' + e.message); }
+};
+async function recordWav(onDone) {
+  const stream = await navigator.mediaDevices.getUserMedia({audio: true});
+  const ctx = new AudioContext(); const src = ctx.createMediaStreamSource(stream);
+  const proc = ctx.createScriptProcessor(4096, 1, 1); const bufs = [];
+  proc.onaudioprocess = e => bufs.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+  src.connect(proc); proc.connect(ctx.destination);
+  return {stop() {
+    proc.disconnect(); src.disconnect(); stream.getTracks().forEach(t => t.stop());
+    const len = bufs.reduce((a, b) => a + b.length, 0), rate = ctx.sampleRate; ctx.close();
+    const v = new DataView(new ArrayBuffer(44 + len * 2)); const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+    w(0, 'RIFF'); v.setUint32(4, 36 + len * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, len * 2, true);
+    let o = 44; bufs.forEach(b => b.forEach(s => { s = Math.max(-1, Math.min(1, s)); v.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7fff, true); o += 2; }));
+    onDone(new Blob([v], {type: 'audio/wav'}));
+  }};
+}
+if (userId && localStorage.getItem('medai_name')) $('#nameInput').value = localStorage.getItem('medai_name');
+
+/* ---------- lab ---------- */
+const CRP_LN_DIVISOR = 10; // hs-CRP mg/L -> mg/dL before ln(); see note in the form
+const CORE = [
+  ['albumin', 'Albumin', 'g/dL', 4.1], ['creatinine', 'Creatinine', 'mg/dL', 1.1], ['fasting_blood_sugar', 'Fasting glucose', 'mg/dL', 104],
+  ['hs_crp', 'hs-CRP', 'mg/L', 2.8], ['lymphocytes', 'Lymphocytes', '%', 27], ['mcv', 'MCV', 'fL', 91],
+  ['rdw', 'RDW', '%', 13.9], ['alp', 'Alkaline phosphatase', 'U/L', 84], ['wbc', 'WBC', '10^3/uL', 7.2]];
+const EXTRA = [
+  ['hemoglobin', 'Hemoglobin', 'g/dL', 14.6], ['urea', 'Urea', 'mg/dL', 34], ['uric_acid', 'Uric acid', 'mg/dL', 7.6], ['egfr', 'eGFR', 'mL/min/1.73m2', 78],
+  ['sodium', 'Sodium', 'mmol/L', 140], ['potassium', 'Potassium', 'mmol/L', 4.3], ['hb1ac', 'HbA1c', '%', 5.9], ['insulin', 'Insulin', 'uIU/mL', 14],
+  ['total_cholesterol', 'Total cholesterol', 'mg/dL', 218], ['ldl', 'LDL', 'mg/dL', 142], ['hdl', 'HDL', 'mg/dL', 41], ['triglycerides', 'Triglycerides', 'mg/dL', 176],
+  ['alt', 'ALT', 'U/L', 38], ['ast', 'AST', 'U/L', 29], ['ggt', 'GGT', 'U/L', 44], ['total_bilirubin', 'Total bilirubin', 'mg/dL', 0.8],
+  ['tsh', 'TSH', 'uIU/mL', 2.4], ['vitamin_d', 'Vitamin D', 'ng/mL', 19], ['vitamin_b12', 'Vitamin B12', 'pg/mL', 310], ['iron', 'Iron', 'ug/dL', 92], ['homocysteine', 'Homocysteine', 'umol/L', 13.5]];
+const SAMPLE_PT = {id: 'PT-DEMO-01', age: 52, gender: 'male', height: 175, weight: 84};
+const field = ([k, l, u], req) => `<div><label>${l} <span style="opacity:.7">(${u})</span></label><input name="${k}" type="number" step="any" ${req ? 'required min="0.0001"' : ''}></div>`;
+$('#coreGrid').innerHTML = CORE.map(f => field(f, true)).join('');
+$('#extraGrid').innerHTML = EXTRA.map(f => field(f, false)).join('');
+$('#sampleBtn').onclick = () => {
+  const f = $('#labForm'); Object.entries(SAMPLE_PT).forEach(([k, v]) => f.elements[k].value = v);
+  [...CORE, ...EXTRA].forEach(([k, , , v]) => f.elements[k].value = v);
+};
+let RANGES = {}; fetch('/api/ranges').then(r => r.json()).then(j => RANGES = j).catch(() => {});
+function refFor(key, age, gender) {
+  const e = RANGES[key]; if (!e) return null;
+  const g = e.filter(x => (x.gender === gender || x.gender === 'all') && x.age_min <= age && age <= x.age_max);
+  return (g[0] || e.find(x => x.gender === 'all') || e[0]);
+}
+function judge(val, range) {
+  if (!range) return null; const r = range.replace(/\s/g, ''); let m;
+  if ((m = r.match(/^([\d.]+)-([\d.]+)$/))) return val < +m[1] ? 'Low' : val > +m[2] ? 'High' : 'Normal';
+  if ((m = r.match(/^<=?([\d.]+)$/))) return val > +m[1] ? 'High' : 'Normal';
+  if ((m = r.match(/^>=?([\d.]+)$/))) return val < +m[1] ? 'Low' : 'Normal';
+  return null;
+}
+const settle = p => p.then(v => ({ok: true, v}), e => ({ok: false, e: e.message}));
+const post = (u, body) => api(u, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+
+$('#labForm').onsubmit = async ev => {
+  ev.preventDefault();
+  const f = ev.target, num = k => f.elements[k].value === '' ? null : parseFloat(f.elements[k].value);
+  const age = parseInt(f.elements.age.value, 10), gender = f.elements.gender.value;
+  const insightBody = {id: f.elements.id.value || 'PT01', age, gender};
+  ['height', 'weight'].forEach(k => { if (num(k) != null) insightBody[k] = num(k); });
+  const entered = [];
+  [...CORE, ...EXTRA].forEach(([k, l, u]) => { const v = num(k); if (v != null) { insightBody[k] = v; entered.push({k, l, u, v}); } });
+  const crpMgdl = num('hs_crp') / 10;
+  const xgbBody = {age, albumin_gL: num('albumin') * 10, creat_umol: num('creatinine') * 88.42, glucose_mmol: num('fasting_blood_sugar') / 18.016,
+    lncrp: Math.log(num('hs_crp') / CRP_LN_DIVISOR), lymph: num('lymphocytes'), mcv: num('mcv'), rdw: num('rdw'), alp: num('alp'), wbc: num('wbc')};
+  const v2Body = {albumin_gl: xgbBody.albumin_gL, creatinine_umoll: xgbBody.creat_umol, glucose_mmoll: xgbBody.glucose_mmol, crp_mgdl: crpMgdl,
+    lymphocyte_percent: xgbBody.lymph, mcv_fl: xgbBody.mcv, rdw_percent: xgbBody.rdw, alkp_ul: xgbBody.alp, wbc_10_9l: xgbBody.wbc, chronic_age: age};
+  $('#analyzeBtn').disabled = true; $('#labBusy').innerHTML = '<span class="spinner"></span> Analyzing (the LLM insight can take 20-60 s)...';
+  const out = $('#labResults');
+  out.innerHTML = `<div class="card"><h2>Biological age</h2><div class="ages" id="ageBox">${ageCard('Chronological age', age, null)}<div class="age"><span class="spinner"></span><div class="l">Bio-age models running</div></div></div></div>` +
+    biomarkerTable(entered, age, gender) + `<div class="card" id="insightBox"><h2>AI clinical insights</h2><p class="sub"><span class="spinner"></span> Generating insights...</p></div>`;
+  const pX = settle(post('/api/bioage/xgb', xgbBody)), pV = settle(post('/api/bioage/v2', v2Body)), pI = settle(post('/api/insight', insightBody));
+  Promise.all([pX, pV]).then(([x, v]) => {
+    const val = (r, key) => r.ok && typeof r.v[key] === 'number' ? r.v[key] : null;
+    const xa = val(x, 'Predicted Biological Age of Patient'), va = val(v, 'predicted_biological_age');
+    const errOf = r => r.ok ? (r.v.error || 'Unexpected response') : r.e;
+    const avg = [xa, va].filter(a => a != null);
+    $('#ageBox').innerHTML = ageCard('Chronological age', age, null) +
+      (xa != null ? ageCard('Biological age - XGBoost model', xa, age) : errCard('XGBoost model', errOf(x))) +
+      (va != null ? ageCard('Biological age - Model v2', va, age) : errCard('Model v2', errOf(v))) +
+      (avg.length === 2 ? ageCard('Consensus (mean)', (xa + va) / 2, age) : '');
+  });
+  pI.then(r => { $('#insightBox').innerHTML = r.ok ? renderInsight(r.v) : `<h2>AI clinical insights</h2><div class="err">${esc(r.e)}</div>`; });
+  await Promise.all([pX, pV, pI]);
+  $('#analyzeBtn').disabled = false; $('#labBusy').textContent = '';
+};
+function ageCard(label, v, chrono) {
+  let d = '';
+  if (chrono != null) { const diff = v - chrono, cls = diff <= -1 ? 'good' : diff < 2 ? 'mid' : 'badc';
+    d = `<div class="delta ${cls}">${diff > 0 ? '+' : ''}${diff.toFixed(1)} yrs ${diff <= 0 ? 'younger' : 'older'}</div>`.replace('-' + Math.abs(diff).toFixed(1) + ' yrs younger', Math.abs(diff).toFixed(1) + ' yrs younger'); }
+  return `<div class="age"><div class="v">${(+v).toFixed(1)}</div><div class="l">${esc(label)}</div>${d}</div>`;
+}
+const errCard = (l, e) => `<div class="age"><div class="l">${esc(l)}</div><div class="err">${esc(e)}</div></div>`;
+function biomarkerTable(entered, age, gender) {
+  const rows = entered.map(({k, l, u, v}) => {
+    const ref = refFor(k, age, gender), st = ref ? judge(v, ref.range) : null;
+    const cls = st === 'Normal' ? 'good' : st ? 'badc' : 'mid';
+    return `<tr><td>${esc(l)}</td><td><b>${v}</b> ${esc(u)}</td><td>${ref ? esc(ref.range + ' ' + (ref.unit || '')) : '-'}</td><td>${st ? `<span class="pill ${cls}">${st}</span>` : '<span class="pill mid">n/a</span>'}</td></tr>`;
+  }).join('');
+  const abn = entered.filter(({k, v}) => { const r = refFor(k, age, gender); const s = r && judge(v, r.range); return s && s !== 'Normal'; }).length;
+  return `<div class="card"><h2>Biomarkers vs reference ranges</h2><p class="sub">${entered.length} markers entered, <b>${abn}</b> outside the age/gender-specific reference range.</p>
+    <div class="tbl"><table><thead><tr><th>Biomarker</th><th>Result</th><th>Reference range</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+const pretty = k => k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+function renderInsight(d) {
+  if (typeof d !== 'object' || !d) return `<h2>AI clinical insights</h2><pre>${esc(d)}</pre>`;
+  let h = '<h2>AI clinical insights</h2><p class="sub">Generated by the LLM insight engine. For clinical decision support only, not a diagnosis.</p>';
+  const es = d.executive_summary || {};
+  if ((es.top_priorities || []).length) h += `<h3>Top health priorities</h3><ul class="clean">${es.top_priorities.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
+  if ((es.key_strengths || []).length) h += `<h3>Key strengths</h3><ul class="clean">${es.key_strengths.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`;
+  const sa = d.system_analysis || {};
+  const sys = Object.entries(sa).filter(([, v]) => v);
+  if (sys.length) h += `<h3>System-specific analysis</h3><div class="sys">${sys.map(([k, v]) => {
+    const txt = typeof v === 'string' ? v : JSON.stringify(v); const m = txt.match(/Status:\s*([A-Za-z -]+?)[.\n]/i);
+    const st = m ? m[1].trim() : ''; const cls = /normal|optimal/i.test(st) ? 'good' : /border|mild/i.test(st) ? 'mid' : st ? 'badc' : 'mid';
+    return `<div class="sysc"><b>${esc(pretty(k))} ${st ? `<span class="pill ${cls}">${esc(st)}</span>` : ''}</b>${esc(txt.replace(/Status:\s*[A-Za-z -]+?[.\n]\s*/i, '').replace(/^Explanation:\s*/i, ''))}</div>`; }).join('')}</div>`;
+  const ap = d.personalized_action_plan;
+  if (ap && Object.keys(ap).length) h += `<h3>Personalized action plan</h3><div class="sys">${Object.entries(ap).map(([k, v]) =>
+    `<div class="sysc"><b>${esc(pretty(k))}</b>${Array.isArray(v) ? `<ul class="clean">${v.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : esc(typeof v === 'string' ? v : JSON.stringify(v))}</div>`).join('')}</div>`;
+  if ((d.interaction_alerts || []).length) h += `<h3>Interaction alerts</h3><ul class="clean">${d.interaction_alerts.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`;
+  if ((d.biomarker_table || []).length) h += `<h3>Per-biomarker insights</h3><div class="tbl"><table><thead><tr><th>Biomarker</th><th>Value</th><th>Status</th><th>Insight</th><th>Reference</th></tr></thead><tbody>${
+    d.biomarker_table.map(r => `<tr><td>${esc(r.biomarker)}</td><td>${esc(r.value)}</td><td>${esc(r.status)}</td><td>${esc(r.insight)}</td><td>${esc(r.reference_range)}</td></tr>`).join('')}</tbody></table></div>`;
+  return h;
+}
+
+/* ---------- avatar ---------- */
+function loadAvatar() {
+  const u = $('#avatarUrl').value.trim(); localStorage.setItem('medai_avatar', u);
+  $('#avatarFrame').src = u; $('#avatarOpen').href = u;
+}
+$('#avatarLoad').onclick = loadAvatar;
+fetch('/api/config').then(r => r.json()).then(c => { $('#avatarUrl').value = localStorage.getItem('medai_avatar') || c.avatar_url; $('#avatarOpen').href = $('#avatarUrl').value; })
+  .catch(() => { $('#avatarUrl').value = 'http://localhost:5173'; });
+</script>
+</body>
+</html>

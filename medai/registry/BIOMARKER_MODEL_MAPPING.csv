@@ -1,0 +1,120 @@
+biomarker_id,model_id,model_feature_name,feature_index,unit_expected_by_model,transform,required,source
+chronological_age,bioage_xgb,age,0,years (int),none,Y,Biological_Age_Prediction/main.py:29
+albumin,bioage_xgb,albumin_gL,1,g/L,none,Y,Biological_Age_Prediction/main.py:30
+creatinine,bioage_xgb,creat_umol,2,umol/L,none,Y,Biological_Age_Prediction/main.py:31
+fasting_blood_sugar,bioage_xgb,glucose_mmol,3,mmol/L,none,Y,Biological_Age_Prediction/main.py:32
+hs_crp,bioage_xgb,lncrp,4,ln(mg/dL) per field description,ln,Y,Biological_Age_Prediction/main.py:33
+lymphocytes,bioage_xgb,lymph,5,% (not stated in repo),none,Y,Biological_Age_Prediction/main.py:34
+mcv,bioage_xgb,mcv,6,fL (not stated in repo),none,Y,Biological_Age_Prediction/main.py:35
+rdw,bioage_xgb,rdw,7,% (not stated in repo),none,Y,Biological_Age_Prediction/main.py:36
+alp,bioage_xgb,alp,8,U/L (not stated in repo),none,Y,Biological_Age_Prediction/main.py:37
+wbc,bioage_xgb,wbc,9,10^9/L (not stated in repo; UI sends 10^3/uL value unchanged),none,Y,Biological_Age_Prediction/main.py:38
+albumin,bioage_v2,Albumin_gL,0,g/L,StandardScaler,Y,Biological_age/Modelapi.py:36
+creatinine,bioage_v2,Creatinine_umolL,1,umol/L,StandardScaler,Y,Biological_age/Modelapi.py:37
+fasting_blood_sugar,bioage_v2,Glucose_mmolL,2,mmol/L,StandardScaler,Y,Biological_age/Modelapi.py:38
+hs_crp,bioage_v2,CRP_mg_dL,3,mg/dL,StandardScaler,Y,Biological_age/Modelapi.py:39
+lymphocytes,bioage_v2,Lymphocyte_percent,4,%,StandardScaler,Y,Biological_age/Modelapi.py:40
+mcv,bioage_v2,MCV_fL,5,fL,StandardScaler,Y,Biological_age/Modelapi.py:41
+rdw,bioage_v2,RDW_percent,6,%,StandardScaler,Y,Biological_age/Modelapi.py:42
+alp,bioage_v2,ALKP_U_L,7,U/L,StandardScaler,Y,Biological_age/Modelapi.py:43
+wbc,bioage_v2,WBC_10_9_L,8,10^9/L,StandardScaler,Y,Biological_age/Modelapi.py:44
+chronological_age,bioage_v2,ChronicAge,9,years,StandardScaler,Y,Biological_age/Modelapi.py:45
+urea,llm_insight,urea,5,mg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:47
+creatinine,llm_insight,creatinine,6,mg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:48
+uric_acid,llm_insight,uric_acid,7,mg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:49
+calcium,llm_insight,calcium,8,mg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:50
+phosphorus,llm_insight,phosphorus,9,mg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:51
+sodium,llm_insight,sodium,10,mmol/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:52
+potassium,llm_insight,potassium,11,mmol/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:53
+chloride,llm_insight,chloride,12,mmol/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:54
+amylase,llm_insight,amylase,13,U/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:55
+lipase,llm_insight,lipase,14,U/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:56
+bicarbonate,llm_insight,bicarbonate,15,mmol/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:57
+egfr,llm_insight,egfr,16,mL/min/1.73m²,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:58
+serum_osmolality,llm_insight,serum_osmolality,17,mmol/kg,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:59
+ionized_calcium,llm_insight,ionized_calcium,18,mmol/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:60
+wbc,llm_insight,wbc,19,x10^3/μL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:63
+hemoglobin,llm_insight,hemoglobin,20,g/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:64
+mcv,llm_insight,mcv,21,fL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:65
+rdw,llm_insight,rdw,22,%,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:66
+lymphocytes,llm_insight,lymphocytes,23,%,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:67
+fasting_blood_sugar,llm_insight,fasting_blood_sugar,24,mg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:70
+hb1ac,llm_insight,hb1ac,25,%,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:71
+insulin,llm_insight,insulin,26,µIU/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:72
+c_peptide,llm_insight,c_peptide,27,ng/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:73
+homa_ir,llm_insight,homa_ir,28,,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:74
+total_cholesterol,llm_insight,total_cholesterol,29,mg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:77
+ldl,llm_insight,ldl,30,mg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:78
+hdl,llm_insight,hdl,31,mg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:79
+cholesterol_hdl_ratio,llm_insight,cholesterol_hdl_ratio,32,,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:80
+triglycerides,llm_insight,triglycerides,33,mg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:81
+apo_a1,llm_insight,apo_a1,34,umol/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:82
+apo_b,llm_insight,apo_b,35,mg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:83
+apo_ratio,llm_insight,apo_ratio,36,,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:84
+albumin,llm_insight,albumin,37,g/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:87
+total_protein,llm_insight,total_protein,38,g/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:88
+alt,llm_insight,alt,39,U/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:89
+ast,llm_insight,ast,40,U/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:90
+alp,llm_insight,alp,41,U/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:91
+ggt,llm_insight,ggt,42,U/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:92
+ld,llm_insight,ld,43,U/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:93
+globulin,llm_insight,globulin,44,g/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:94
+albumin_globulin_ratio,llm_insight,albumin_globulin_ratio,45,,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:95
+magnesium,llm_insight,magnesium,46,mg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:96
+total_bilirubin,llm_insight,total_bilirubin,47,mg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:97
+direct_bilirubin,llm_insight,direct_bilirubin,48,mg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:98
+indirect_bilirubin,llm_insight,indirect_bilirubin,49,mg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:99
+ammonia,llm_insight,ammonia,50,µg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:100
+hs_crp,llm_insight,hs_crp,51,mg/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:103
+ck,llm_insight,ck,52,U/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:104
+ck_mb,llm_insight,ck_mb,53,ng/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:105
+homocysteine,llm_insight,homocysteine,54,µmol/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:106
+zinc,llm_insight,zinc,55,µg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:109
+copper,llm_insight,copper,56,µg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:110
+selenium,llm_insight,selenium,57,µg/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:111
+iron,llm_insight,iron,58,µg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:114
+tibc,llm_insight,tibc,59,µg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:115
+transferrin,llm_insight,transferrin,60,mg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:116
+vitamin_d,llm_insight,vitamin_d,61,ng/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:119
+vitamin_b12,llm_insight,vitamin_b12,62,pg/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:120
+total_testosterone,llm_insight,total_testosterone,63,ng/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:123
+free_testosterone,llm_insight,free_testosterone,64,pg/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:124
+estrogen,llm_insight,estrogen,65,pg/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:125
+progesterone,llm_insight,progesterone,66,ng/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:126
+dhea_s,llm_insight,dhea_s,67,µg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:127
+shbg,llm_insight,shbg,68,nmol/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:128
+lh,llm_insight,lh,69,mIU/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:129
+fsh,llm_insight,fsh,70,mIU/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:130
+tsh,llm_insight,tsh,71,µIU/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:133
+free_t3,llm_insight,free_t3,72,pg/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:134
+free_t4,llm_insight,free_t4,73,ng/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:135
+total_t3,llm_insight,total_t3,74,ng/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:136
+total_t4,llm_insight,total_t4,75,µg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:137
+reverse_t3,llm_insight,reverse_t3,76,ng/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:138
+tpo_ab,llm_insight,tpo_ab,77,IU/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:139
+tg_ab,llm_insight,tg_ab,78,IU/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:140
+cortisol,llm_insight,cortisol,79,µg/dL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:143
+acth,llm_insight,acth,80,pg/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:144
+igf1,llm_insight,igf1,81,ng/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:145
+leptin,llm_insight,leptin,82,ng/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:146
+adiponectin,llm_insight,adiponectin,83,µg/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:147
+ca125,llm_insight,ca125,84,U/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:150
+ca15_3,llm_insight,ca15_3,85,U/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:151
+ca19_9,llm_insight,ca19_9,86,U/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:152
+psa,llm_insight,psa,87,ng/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:153
+cea,llm_insight,cea,88,ng/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:154
+calcitonin,llm_insight,calcitonin,89,pg/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:155
+afp,llm_insight,afp,90,ng/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:156
+tnf,llm_insight,tnf,91,pg/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:157
+ana,llm_insight,ana,92,titer,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:160
+ige,llm_insight,ige,93,IU/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:161
+igg,llm_insight,igg,94,g/L,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:162
+anti_ccp,llm_insight,anti_ccp,95,U/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:163
+dsdna,llm_insight,dsdna,96,U/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:164
+ssa_ssb,llm_insight,ssa_ssb,97,U/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:165
+rnp,llm_insight,rnp,98,AU/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:166
+sm_antibodies,llm_insight,sm_antibodies,99,index,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:167
+anca,llm_insight,anca,100,IU/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:168
+anti_ena,llm_insight,anti_ena,101,titer,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:169
+il6,llm_insight,il6,102,pg/mL,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:170
+allergy_panel,llm_insight,allergy_panel,103,,none (raw value + reference JSON sent to LLM),N (pydantic default substituted),LLMSMedicalnsightAPIWithJSONRefRanges/app.py:171

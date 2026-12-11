@@ -1,0 +1,38 @@
+# --- Secrets (never commit) ---
+.env
+**/.env
+!**/.env.example
+**/serviceAccountKey.json
+**/*serviceAccount*.json
+**/*.pem
+**/*credentials*.json
+
+# --- Patient / runtime data ---
+medai/data/
+ProWellChatDoc/data/
+**/patients/
+DocAva/apps/backend/audios/
+logs/
+*.log
+medai/chat/knowledge/.embeddings_cache.json
+
+# --- Environments & builds ---
+.venv/
+venv/
+**/node_modules/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+**/dist/
+
+# --- Large model files (download separately, see README) ---
+DocAva/apps/backend/models/piper/*.onnx
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Third-party lip-sync tool (unused; download from github.com/DanielSWolf/rhubarb-lip-sync)
+DocAva/Rhubarb-Lip-Sync-*/

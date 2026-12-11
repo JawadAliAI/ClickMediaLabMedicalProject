@@ -1,0 +1,760 @@
+{
+ "lab_report.pdf": [
+  {
+   "raw_name": "Hemoglobin",
+   "biomarker_id": "hemoglobin",
+   "value": 13.2,
+   "value_text": null,
+   "unit": "g/dL",
+   "ref_text": "13.0-17.0",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Total WBC Count",
+   "biomarker_id": "wbc",
+   "value": 11.8,
+   "value_text": null,
+   "unit": "10^3/uL",
+   "ref_text": "4.0-11.0",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Platelet Count",
+   "biomarker_id": "platelet_count",
+   "value": 250.0,
+   "value_text": null,
+   "unit": "10^3/uL",
+   "ref_text": "150-410",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Hematocrit",
+   "biomarker_id": "hematocrit",
+   "value": 39.5,
+   "value_text": null,
+   "unit": "%",
+   "ref_text": "40-50",
+   "flag": "low",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "MCV",
+   "biomarker_id": "mcv",
+   "value": 88.0,
+   "value_text": null,
+   "unit": "fL",
+   "ref_text": "83-101",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "SGPT (ALT)",
+   "biomarker_id": "alt",
+   "value": 62.0,
+   "value_text": null,
+   "unit": "U/L",
+   "ref_text": "<41",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "SGOT (AST)",
+   "biomarker_id": "ast",
+   "value": 35.0,
+   "value_text": null,
+   "unit": "U/L",
+   "ref_text": "<40",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Alkaline Phosphatase",
+   "biomarker_id": "alp",
+   "value": 98.0,
+   "value_text": null,
+   "unit": "U/L",
+   "ref_text": "40-129",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Total Bilirubin",
+   "biomarker_id": "total_bilirubin",
+   "value": 0.8,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "0.3-1.2",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Albumin",
+   "biomarker_id": "albumin",
+   "value": 4.3,
+   "value_text": null,
+   "unit": "g/dL",
+   "ref_text": "3.5-5.2",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "S. Creatinine",
+   "biomarker_id": "creatinine",
+   "value": 1.4,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "0.7-1.3",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Blood Urea",
+   "biomarker_id": "urea",
+   "value": 28.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "17-43",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Uric Acid",
+   "biomarker_id": "uric_acid",
+   "value": 6.1,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "3.5-7.2",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "eGFR",
+   "biomarker_id": "egfr",
+   "value": 58.0,
+   "value_text": null,
+   "unit": "mL/min/1.73m2",
+   "ref_text": ">60",
+   "flag": "low",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Total Cholesterol",
+   "biomarker_id": "total_cholesterol",
+   "value": 212.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "<200",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Triglycerides",
+   "biomarker_id": "triglycerides",
+   "value": 145.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "<150",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "HDL Cholesterol",
+   "biomarker_id": "hdl",
+   "value": 38.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": ">40",
+   "flag": "low",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "LDL Cholesterol",
+   "biomarker_id": "ldl",
+   "value": 145.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "<100",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "TSH 3rd gen",
+   "biomarker_id": "tsh",
+   "value": 3.1,
+   "value_text": null,
+   "unit": "uIU/mL",
+   "ref_text": "0.27-4.2",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Free T4",
+   "biomarker_id": "free_t4",
+   "value": 1.2,
+   "value_text": null,
+   "unit": "ng/dL",
+   "ref_text": "0.93-1.7",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Free T3",
+   "biomarker_id": "free_t3",
+   "value": 3.4,
+   "value_text": null,
+   "unit": "pg/mL",
+   "ref_text": "2.0-4.4",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Hb A1c",
+   "biomarker_id": "hb1ac",
+   "value": 6.8,
+   "value_text": null,
+   "unit": "%",
+   "ref_text": "4.0-5.6",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Fasting Blood Sugar",
+   "biomarker_id": "fasting_blood_sugar",
+   "value": 118.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "70-100",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  }
+ ],
+ "lab_results.csv": [
+  {
+   "raw_name": "Hemoglobin",
+   "biomarker_id": "hemoglobin",
+   "value": 13.2,
+   "value_text": null,
+   "unit": "g/dL",
+   "ref_text": "13.0-17.0",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Total WBC Count",
+   "biomarker_id": "wbc",
+   "value": 11.8,
+   "value_text": null,
+   "unit": "10^3/uL",
+   "ref_text": "4.0-11.0",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Platelet Count",
+   "biomarker_id": "platelet_count",
+   "value": 250.0,
+   "value_text": null,
+   "unit": "10^3/uL",
+   "ref_text": "150-410",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Hematocrit",
+   "biomarker_id": "hematocrit",
+   "value": 39.5,
+   "value_text": null,
+   "unit": "%",
+   "ref_text": "40-50",
+   "flag": "low",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "MCV",
+   "biomarker_id": "mcv",
+   "value": 88.0,
+   "value_text": null,
+   "unit": "fL",
+   "ref_text": "83-101",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "SGPT (ALT)",
+   "biomarker_id": "alt",
+   "value": 62.0,
+   "value_text": null,
+   "unit": "U/L",
+   "ref_text": "<41",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "SGOT (AST)",
+   "biomarker_id": "ast",
+   "value": 35.0,
+   "value_text": null,
+   "unit": "U/L",
+   "ref_text": "<40",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Alkaline Phosphatase",
+   "biomarker_id": "alp",
+   "value": 98.0,
+   "value_text": null,
+   "unit": "U/L",
+   "ref_text": "40-129",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Total Bilirubin",
+   "biomarker_id": "total_bilirubin",
+   "value": 0.8,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "0.3-1.2",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Albumin",
+   "biomarker_id": "albumin",
+   "value": 4.3,
+   "value_text": null,
+   "unit": "g/dL",
+   "ref_text": "3.5-5.2",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "S. Creatinine",
+   "biomarker_id": "creatinine",
+   "value": 1.4,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "0.7-1.3",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Blood Urea",
+   "biomarker_id": "urea",
+   "value": 28.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "17-43",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Uric Acid",
+   "biomarker_id": "uric_acid",
+   "value": 6.1,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "3.5-7.2",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "eGFR",
+   "biomarker_id": "egfr",
+   "value": 58.0,
+   "value_text": null,
+   "unit": "mL/min/1.73m2",
+   "ref_text": ">60",
+   "flag": "low",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Total Cholesterol",
+   "biomarker_id": "total_cholesterol",
+   "value": 212.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "<200",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Triglycerides",
+   "biomarker_id": "triglycerides",
+   "value": 145.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "<150",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "HDL Cholesterol",
+   "biomarker_id": "hdl",
+   "value": 38.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": ">40",
+   "flag": "low",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "LDL Cholesterol",
+   "biomarker_id": "ldl",
+   "value": 145.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "<100",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "TSH 3rd gen",
+   "biomarker_id": "tsh",
+   "value": 3.1,
+   "value_text": null,
+   "unit": "uIU/mL",
+   "ref_text": "0.27-4.2",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Free T4",
+   "biomarker_id": "free_t4",
+   "value": 1.2,
+   "value_text": null,
+   "unit": "ng/dL",
+   "ref_text": "0.93-1.7",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Free T3",
+   "biomarker_id": "free_t3",
+   "value": 3.4,
+   "value_text": null,
+   "unit": "pg/mL",
+   "ref_text": "2.0-4.4",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Hb A1c",
+   "biomarker_id": "hb1ac",
+   "value": 6.8,
+   "value_text": null,
+   "unit": "%",
+   "ref_text": "4.0-5.6",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Fasting Blood Sugar",
+   "biomarker_id": "fasting_blood_sugar",
+   "value": 118.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "70-100",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  }
+ ],
+ "lab_results.xlsx": [
+  {
+   "raw_name": "Hemoglobin",
+   "biomarker_id": "hemoglobin",
+   "value": 13.2,
+   "value_text": null,
+   "unit": "g/dL",
+   "ref_text": "13.0-17.0",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Total WBC Count",
+   "biomarker_id": "wbc",
+   "value": 11.8,
+   "value_text": null,
+   "unit": "10^3/uL",
+   "ref_text": "4.0-11.0",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Platelet Count",
+   "biomarker_id": "platelet_count",
+   "value": 250.0,
+   "value_text": null,
+   "unit": "10^3/uL",
+   "ref_text": "150-410",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Hematocrit",
+   "biomarker_id": "hematocrit",
+   "value": 39.5,
+   "value_text": null,
+   "unit": "%",
+   "ref_text": "40-50",
+   "flag": "low",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "MCV",
+   "biomarker_id": "mcv",
+   "value": 88.0,
+   "value_text": null,
+   "unit": "fL",
+   "ref_text": "83-101",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "SGPT (ALT)",
+   "biomarker_id": "alt",
+   "value": 62.0,
+   "value_text": null,
+   "unit": "U/L",
+   "ref_text": "<41",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "SGOT (AST)",
+   "biomarker_id": "ast",
+   "value": 35.0,
+   "value_text": null,
+   "unit": "U/L",
+   "ref_text": "<40",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Alkaline Phosphatase",
+   "biomarker_id": "alp",
+   "value": 98.0,
+   "value_text": null,
+   "unit": "U/L",
+   "ref_text": "40-129",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Total Bilirubin",
+   "biomarker_id": "total_bilirubin",
+   "value": 0.8,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "0.3-1.2",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Albumin",
+   "biomarker_id": "albumin",
+   "value": 4.3,
+   "value_text": null,
+   "unit": "g/dL",
+   "ref_text": "3.5-5.2",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "S. Creatinine",
+   "biomarker_id": "creatinine",
+   "value": 1.4,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "0.7-1.3",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Blood Urea",
+   "biomarker_id": "urea",
+   "value": 28.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "17-43",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Uric Acid",
+   "biomarker_id": "uric_acid",
+   "value": 6.1,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "3.5-7.2",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "eGFR",
+   "biomarker_id": "egfr",
+   "value": 58.0,
+   "value_text": null,
+   "unit": "mL/min/1.73m2",
+   "ref_text": ">60",
+   "flag": "low",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Total Cholesterol",
+   "biomarker_id": "total_cholesterol",
+   "value": 212.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "<200",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Triglycerides",
+   "biomarker_id": "triglycerides",
+   "value": 145.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "<150",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "HDL Cholesterol",
+   "biomarker_id": "hdl",
+   "value": 38.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": ">40",
+   "flag": "low",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "LDL Cholesterol",
+   "biomarker_id": "ldl",
+   "value": 145.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "<100",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "TSH 3rd gen",
+   "biomarker_id": "tsh",
+   "value": 3.1,
+   "value_text": null,
+   "unit": "uIU/mL",
+   "ref_text": "0.27-4.2",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Free T4",
+   "biomarker_id": "free_t4",
+   "value": 1.2,
+   "value_text": null,
+   "unit": "ng/dL",
+   "ref_text": "0.93-1.7",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Free T3",
+   "biomarker_id": "free_t3",
+   "value": 3.4,
+   "value_text": null,
+   "unit": "pg/mL",
+   "ref_text": "2.0-4.4",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Hb A1c",
+   "biomarker_id": "hb1ac",
+   "value": 6.8,
+   "value_text": null,
+   "unit": "%",
+   "ref_text": "4.0-5.6",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Fasting Blood Sugar",
+   "biomarker_id": "fasting_blood_sugar",
+   "value": 118.0,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "70-100",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  }
+ ],
+ "tricky_aliases.pdf": [
+  {
+   "raw_name": "SGPT (ALT)",
+   "biomarker_id": "alt",
+   "value": 62.0,
+   "value_text": null,
+   "unit": "U/L",
+   "ref_text": "<41",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "S. Creatinine",
+   "biomarker_id": "creatinine",
+   "value": 1.4,
+   "value_text": null,
+   "unit": "mg/dL",
+   "ref_text": "0.7-1.3",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "TSH 3rd gen",
+   "biomarker_id": "tsh",
+   "value": 3.1,
+   "value_text": null,
+   "unit": "uIU/mL",
+   "ref_text": "0.27-4.2",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Hb A1c",
+   "biomarker_id": "hb1ac",
+   "value": 6.8,
+   "value_text": null,
+   "unit": "%",
+   "ref_text": "4.0-5.6",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "Zylo-factor Q",
+   "biomarker_id": null,
+   "value": 7.7,
+   "value_text": null,
+   "unit": "AU",
+   "ref_text": "1-5",
+   "flag": "high",
+   "collected_at": "2026-03-14"
+  },
+  {
+   "raw_name": "HBsAg",
+   "biomarker_id": null,
+   "value": null,
+   "value_text": "Non-Reactive",
+   "unit": null,
+   "ref_text": "Non-Reactive",
+   "flag": "normal",
+   "collected_at": "2026-03-14"
+  }
+ ]
+}

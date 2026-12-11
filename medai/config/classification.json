@@ -1,0 +1,416 @@
+{
+ "version": "1.0.0",
+ "clinical_review_status": "unreviewed",
+ "specialties": [
+  {
+   "id": "endocrinology",
+   "name": "Endocrinology",
+   "subspecialties": [
+    {
+     "id": "diabetes_metabolism",
+     "name": "Diabetes Metabolism",
+     "conditions": [
+      {
+       "id": "diabetes",
+       "name": "Diabetes",
+       "assessments": [
+        "endo.diabetes.glycemic_panel"
+       ]
+      },
+      {
+       "id": "insulin_resistance",
+       "name": "Insulin Resistance",
+       "assessments": [
+        "endo.diabetes.homa_ir"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "thyroid",
+     "name": "Thyroid",
+     "conditions": [
+      {
+       "id": "thyroid_function",
+       "name": "Thyroid Function",
+       "assessments": [
+        "endo.thyroid.thyroid_panel"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "adrenal_neuroendocrine",
+     "name": "Adrenal Neuroendocrine",
+     "conditions": [
+      {
+       "id": "adrenal_function",
+       "name": "Adrenal Function",
+       "assessments": [
+        "endo.adrenal.adrenal_panel"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "metabolic_hormones",
+     "name": "Metabolic Hormones",
+     "conditions": [
+      {
+       "id": "metabolic_hormones",
+       "name": "Metabolic Hormones",
+       "assessments": [
+        "endo.metabolic.adipokines_growth"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bone_mineral",
+     "name": "Bone Mineral",
+     "conditions": [
+      {
+       "id": "bone_mineral_metabolism",
+       "name": "Bone Mineral Metabolism",
+       "assessments": [
+        "endo.bone.bone_mineral_panel"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "reproductive",
+     "name": "Reproductive",
+     "conditions": [
+      {
+       "id": "male_hypogonadism_screen",
+       "name": "Male Hypogonadism Screen",
+       "assessments": [
+        "endo.reproductive.male_hormones"
+       ]
+      },
+      {
+       "id": "female_reproductive_hormones",
+       "name": "Female Reproductive Hormones",
+       "assessments": [
+        "endo.reproductive.female_hormones"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hepatology_gi",
+   "name": "Hepatology & Gastroenterology",
+   "subspecialties": [
+    {
+     "id": "hepatology",
+     "name": "Hepatology",
+     "conditions": [
+      {
+       "id": "liver_function",
+       "name": "Liver Function",
+       "assessments": [
+        "hep.liver.liver_function_panel"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pancreas",
+     "name": "Pancreas",
+     "conditions": [
+      {
+       "id": "pancreatic_enzymes",
+       "name": "Pancreatic Enzymes",
+       "assessments": [
+        "gi.pancreas.pancreatic_enzymes"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nephrology",
+   "name": "Nephrology",
+   "subspecialties": [
+    {
+     "id": "renal_function",
+     "name": "Renal Function",
+     "conditions": [
+      {
+       "id": "kidney_function",
+       "name": "Kidney Function",
+       "assessments": [
+        "neph.kidney.kidney_function_panel"
+       ]
+      },
+      {
+       "id": "chronic_kidney_disease",
+       "name": "Chronic Kidney Disease",
+       "assessments": [
+        "neph.ckd.egfr_ckdepi_2021"
+       ]
+      },
+      {
+       "id": "hyperuricemia",
+       "name": "Hyperuricemia",
+       "assessments": [
+        "neph.gout.uric_acid"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "electrolytes",
+     "name": "Electrolytes",
+     "conditions": [
+      {
+       "id": "electrolyte_balance",
+       "name": "Electrolyte Balance",
+       "assessments": [
+        "neph.electrolytes.electrolyte_panel"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cardiology",
+   "name": "Cardiology",
+   "subspecialties": [
+    {
+     "id": "lipidology",
+     "name": "Lipidology",
+     "conditions": [
+      {
+       "id": "dyslipidemia",
+       "name": "Dyslipidemia",
+       "assessments": [
+        "cardio.lipids.lipid_panel"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "preventive_cardiology",
+     "name": "Preventive Cardiology",
+     "conditions": [
+      {
+       "id": "vascular_inflammation",
+       "name": "Vascular Inflammation",
+       "assessments": [
+        "cardio.inflammation.cv_inflammation"
+       ]
+      },
+      {
+       "id": "atherosclerotic_cvd_risk",
+       "name": "Atherosclerotic Cvd Risk",
+       "assessments": [
+        "cardio.risk.ascvd_10y"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cardiac_injury",
+     "name": "Cardiac Injury",
+     "conditions": [
+      {
+       "id": "cardiac_injury_markers",
+       "name": "Cardiac Injury Markers",
+       "assessments": [
+        "cardio.injury.cardiac_markers"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hematology",
+   "name": "Hematology",
+   "subspecialties": [
+    {
+     "id": "cbc",
+     "name": "Cbc",
+     "conditions": [
+      {
+       "id": "blood_count",
+       "name": "Blood Count",
+       "assessments": [
+        "heme.cbc.complete_blood_count"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "iron_studies",
+     "name": "Iron Studies",
+     "conditions": [
+      {
+       "id": "iron_status",
+       "name": "Iron Status",
+       "assessments": [
+        "heme.iron.iron_studies"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "immunology_rheumatology",
+   "name": "Immunology & Rheumatology",
+   "subspecialties": [
+    {
+     "id": "autoantibodies",
+     "name": "Autoantibodies",
+     "conditions": [
+      {
+       "id": "autoimmune_screen",
+       "name": "Autoimmune Screen",
+       "assessments": [
+        "immuno.autoimmune.autoantibody_panel"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "immunoglobulins",
+     "name": "Immunoglobulins",
+     "conditions": [
+      {
+       "id": "immune_status",
+       "name": "Immune Status",
+       "assessments": [
+        "immuno.immunoglobulins.immunoglobulin_complement"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "allergy",
+     "name": "Allergy",
+     "conditions": [
+      {
+       "id": "atopy",
+       "name": "Atopy",
+       "assessments": [
+        "immuno.allergy.allergy_markers"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cytokines",
+     "name": "Cytokines",
+     "conditions": [
+      {
+       "id": "systemic_inflammation",
+       "name": "Systemic Inflammation",
+       "assessments": [
+        "immuno.inflammation.cytokines"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oncology",
+   "name": "Oncology (descriptive only)",
+   "subspecialties": [
+    {
+     "id": "tumor_markers",
+     "name": "Tumor Markers",
+     "conditions": [
+      {
+       "id": "tumor_marker_monitoring",
+       "name": "Tumor Marker Monitoring",
+       "assessments": [
+        "onco.tumor_markers.tumor_marker_panel"
+       ]
+      },
+      {
+       "id": "cancer",
+       "name": "Cancer",
+       "assessments": [
+        "onco.screening.cancer_detection"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nutrition",
+   "name": "Nutrition, Vitamins, Minerals & Toxicology",
+   "subspecialties": [
+    {
+     "id": "vitamins",
+     "name": "Vitamins",
+     "conditions": [
+      {
+       "id": "vitamin_status",
+       "name": "Vitamin Status",
+       "assessments": [
+        "nutr.vitamins.vitamin_panel"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "minerals",
+     "name": "Minerals",
+     "conditions": [
+      {
+       "id": "mineral_status",
+       "name": "Mineral Status",
+       "assessments": [
+        "nutr.minerals.trace_elements"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "toxicology",
+     "name": "Toxicology",
+     "conditions": [
+      {
+       "id": "heavy_metal_exposure",
+       "name": "Heavy Metal Exposure",
+       "assessments": [
+        "nutr.toxicology.heavy_metals"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "geroscience",
+   "name": "Geroscience / Longevity",
+   "subspecialties": [
+    {
+     "id": "biological_age",
+     "name": "Biological Age",
+     "conditions": [
+      {
+       "id": "biological_aging",
+       "name": "Biological Aging",
+       "assessments": [
+        "gero.bioage.bioage_xgb",
+        "gero.bioage.bioage_v2",
+        "gero.bioage.phenoage_levine_2018"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

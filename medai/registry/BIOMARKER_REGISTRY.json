@@ -1,0 +1,7152 @@
+{
+  "version": "0.1.0",
+  "generated_at": "2026-12-11T05:16:00",
+  "generator": "extracted from repository sources; see sources[] per biomarker",
+  "models": {
+    "bioage_xgb": "Biological_Age_Prediction/xgb_model_reg.pkl (XGBRegressor, 10 features)",
+    "bioage_v2": "Biological_age/model.pkl (LinearRegression) + scaler.pkl (StandardScaler, 10 features)",
+    "llm_insight": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py BiomarkerRequest -> gpt-4o-mini"
+  },
+  "biomarkers": [
+    {
+      "id": "urea",
+      "name": "Urea (serum)",
+      "abbreviations": [],
+      "aliases": [
+        "BUN (related, not identical)",
+        "urea",
+        "Urea"
+      ],
+      "units": {
+        "canonical": "mg/dL",
+        "accepted": [
+          "mg/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:175",
+          "raw": "10-50",
+          "low": 10.0,
+          "high": 50.0,
+          "unit": "mg/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:47",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:175",
+        "combined/static/index.html:274"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Nephrology"
+      ],
+      "conditions": [
+        "Kidney dysfunction"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "creatinine",
+      "name": "Creatinine (serum)",
+      "abbreviations": [
+        "Cr"
+      ],
+      "aliases": [
+        "creat",
+        "creatinine",
+        "Creatinine",
+        "creat_umol",
+        "Creatinine_umolL",
+        "creatinine_umoll"
+      ],
+      "units": {
+        "canonical": "mg/dL",
+        "accepted": [
+          "mg/dL",
+          "umol/L"
+        ],
+        "conversions": {
+          "umol/L": {
+            "factor": 88.42,
+            "op": "multiply",
+            "from": "mg/dL",
+            "note": "used in combined/static/index.html:312"
+          }
+        }
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:179",
+          "raw": "0.7-1.2",
+          "low": 0.7,
+          "high": 1.2,
+          "unit": "mg/dL",
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 60,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:179",
+          "raw": "0.5-0.9",
+          "low": 0.5,
+          "high": 0.9,
+          "unit": "mg/dL",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 60,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:179",
+          "raw": "0.9-1.3",
+          "low": 0.9,
+          "high": 1.3,
+          "unit": "mg/dL",
+          "sex": "male",
+          "age_min": 60,
+          "age_max": 90,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:179",
+          "raw": "0.6-1.2",
+          "low": 0.6,
+          "high": 1.2,
+          "unit": "mg/dL",
+          "sex": "female",
+          "age_min": 60,
+          "age_max": 90,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:179",
+          "raw": "0.3-0.7",
+          "low": 0.3,
+          "high": 0.7,
+          "unit": "mg/dL",
+          "sex": "children",
+          "age_min": 0,
+          "age_max": 17,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:48",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:179",
+        "combined/static/index.html:270",
+        "Biological_Age_Prediction/main.py:31",
+        "Biological_Age_Prediction/xgb_model_reg.pkl:feature_names_in_",
+        "Biological_age/Modelapi.py:37",
+        "Biological_age/scaler.pkl:feature_names_in_"
+      ],
+      "models": [
+        "llm_insight",
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "required_by": [
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "specialties": [
+        "Nephrology",
+        "Preventive & Longevity Medicine"
+      ],
+      "conditions": [
+        "Chronic kidney disease",
+        "Biological aging (PhenoAge-style)"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": true,
+        "covariate": false,
+        "note": "Insight mg/dL; both bioage models umol/L. Pediatric 'children' stratum unreachable via get_reference (gender filter).",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "uric_acid",
+      "name": "Uric acid",
+      "abbreviations": [
+        "UA"
+      ],
+      "aliases": [
+        "urate",
+        "uric_acid",
+        "Uric acid"
+      ],
+      "units": {
+        "canonical": "mg/dL",
+        "accepted": [
+          "mg/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:187",
+          "raw": "3.5-7.2",
+          "low": 3.5,
+          "high": 7.2,
+          "unit": "mg/dL",
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:187",
+          "raw": "2.5-6.2",
+          "low": 2.5,
+          "high": 6.2,
+          "unit": "mg/dL",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:187",
+          "raw": "2-5",
+          "low": 2.0,
+          "high": 5.0,
+          "unit": "mg/dL",
+          "sex": "children",
+          "age_min": 0,
+          "age_max": 17,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:49",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:187",
+        "combined/static/index.html:274"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Nephrology"
+      ],
+      "conditions": [
+        "Gout / hyperuricemia"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "calcium",
+      "name": "Calcium (total, serum)",
+      "abbreviations": [
+        "Ca"
+      ],
+      "aliases": [
+        "calcium"
+      ],
+      "units": {
+        "canonical": "mg/dL",
+        "accepted": [
+          "mg/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:193",
+          "raw": "8.6-10.3",
+          "low": 8.6,
+          "high": 10.3,
+          "unit": "mg/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:50",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:193"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Nephrology",
+        "Endocrinology"
+      ],
+      "conditions": [
+        "Hypercalcemia / hypocalcemia"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "phosphorus",
+      "name": "Phosphorus (serum)",
+      "abbreviations": [
+        "P",
+        "PO4"
+      ],
+      "aliases": [
+        "phosphate",
+        "phosphorus"
+      ],
+      "units": {
+        "canonical": "mg/dL",
+        "accepted": [
+          "mg/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:197",
+          "raw": "2.5-4.5",
+          "low": 2.5,
+          "high": 4.5,
+          "unit": "mg/dL",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:197",
+          "raw": "4-7",
+          "low": 4.0,
+          "high": 7.0,
+          "unit": "mg/dL",
+          "sex": "children",
+          "age_min": 0,
+          "age_max": 17,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:51",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:197"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Nephrology",
+        "Endocrinology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "sodium",
+      "name": "Sodium",
+      "abbreviations": [
+        "Na"
+      ],
+      "aliases": [
+        "sodium",
+        "Sodium"
+      ],
+      "units": {
+        "canonical": "mmol/L",
+        "accepted": [
+          "mmol/L"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:202",
+          "raw": "135-145",
+          "low": 135.0,
+          "high": 145.0,
+          "unit": "mmol/L",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:52",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:202",
+        "combined/static/index.html:275"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Nephrology"
+      ],
+      "conditions": [
+        "Hyponatremia / hypernatremia"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "potassium",
+      "name": "Potassium",
+      "abbreviations": [
+        "K"
+      ],
+      "aliases": [
+        "potassium",
+        "Potassium"
+      ],
+      "units": {
+        "canonical": "mmol/L",
+        "accepted": [
+          "mmol/L"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:206",
+          "raw": "3.5-5.3",
+          "low": 3.5,
+          "high": 5.3,
+          "unit": "mmol/L",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:53",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:206",
+        "combined/static/index.html:275"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Nephrology"
+      ],
+      "conditions": [
+        "Hypokalemia / hyperkalemia"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "chloride",
+      "name": "Chloride",
+      "abbreviations": [
+        "Cl"
+      ],
+      "aliases": [
+        "chloride"
+      ],
+      "units": {
+        "canonical": "mmol/L",
+        "accepted": [
+          "mmol/L"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:210",
+          "raw": "90-110",
+          "low": 90.0,
+          "high": 110.0,
+          "unit": "mmol/L",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:54",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:210"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Nephrology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "amylase",
+      "name": "Amylase",
+      "abbreviations": [],
+      "aliases": [
+        "amylase"
+      ],
+      "units": {
+        "canonical": "U/L",
+        "accepted": [
+          "U/L"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:214",
+          "raw": "<90",
+          "low": null,
+          "high": 90.0,
+          "unit": "U/L",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:55",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:214"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Nephrology",
+        "Gastroenterology & Hepatology"
+      ],
+      "conditions": [
+        "Pancreatitis"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "Placed in Kidney Function section in repo (pancreatic enzyme).",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "lipase",
+      "name": "Lipase",
+      "abbreviations": [],
+      "aliases": [
+        "lipase"
+      ],
+      "units": {
+        "canonical": "U/L",
+        "accepted": [
+          "U/L"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:218",
+          "raw": "10-60",
+          "low": 10.0,
+          "high": 60.0,
+          "unit": "U/L",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:56",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:218"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Nephrology",
+        "Gastroenterology & Hepatology"
+      ],
+      "conditions": [
+        "Pancreatitis"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "Placed in Kidney Function section in repo (pancreatic enzyme).",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "bicarbonate",
+      "name": "Bicarbonate",
+      "abbreviations": [
+        "HCO3"
+      ],
+      "aliases": [
+        "total CO2",
+        "bicarbonate"
+      ],
+      "units": {
+        "canonical": "mmol/L",
+        "accepted": [
+          "mmol/L"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:222",
+          "raw": "22-29",
+          "low": 22.0,
+          "high": 29.0,
+          "unit": "mmol/L",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:57",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:222"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Nephrology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "egfr",
+      "name": "Estimated glomerular filtration rate",
+      "abbreviations": [
+        "eGFR"
+      ],
+      "aliases": [
+        "egfr",
+        "eGFR"
+      ],
+      "units": {
+        "canonical": "mL/min/1.73m2",
+        "accepted": [
+          "mL/min/1.73m²",
+          "mL/min/1.73m2"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:226",
+          "raw": ">60",
+          "low": 60.0,
+          "high": null,
+          "unit": "mL/min/1.73m2",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:58",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:226",
+        "combined/static/index.html:274"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Nephrology"
+      ],
+      "conditions": [
+        "Chronic kidney disease"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "serum_osmolality",
+      "name": "Serum osmolality",
+      "abbreviations": [],
+      "aliases": [
+        "serum_osmolality"
+      ],
+      "units": {
+        "canonical": "mmol/kg",
+        "accepted": [
+          "mmol/kg"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:230",
+          "raw": "240-321",
+          "low": 240.0,
+          "high": 321.0,
+          "unit": "mmol/kg",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:59",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:230"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Nephrology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "Range 240-321 mmol/kg is very wide; verify.",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "ionized_calcium",
+      "name": "Ionized calcium",
+      "abbreviations": [
+        "iCa"
+      ],
+      "aliases": [
+        "ionized_calcium"
+      ],
+      "units": {
+        "canonical": "mmol/L",
+        "accepted": [
+          "mmol/L"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:234",
+          "raw": "1.09-1.33",
+          "low": 1.09,
+          "high": 1.33,
+          "unit": "mmol/L",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:60",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:234"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Nephrology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "wbc",
+      "name": "White blood cell count",
+      "abbreviations": [
+        "WBC"
+      ],
+      "aliases": [
+        "leukocyte count",
+        "wbc",
+        "WBC",
+        "WBC_10_9_L",
+        "wbc_10_9l"
+      ],
+      "units": {
+        "canonical": "10^3/uL",
+        "accepted": [
+          "x10^3/μL",
+          "10^3/uL",
+          "10^9/L (not stated in repo; UI sends 10^3/uL value unchanged)",
+          "10^9/L"
+        ],
+        "conversions": {
+          "10^9/L": {
+            "factor": 1,
+            "op": "multiply",
+            "from": "10^3/uL",
+            "note": "numerically identical"
+          }
+        }
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:238",
+          "raw": "4.0-11.0",
+          "low": 4.0,
+          "high": 11.0,
+          "unit": "10^3/uL",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:63",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:238",
+        "combined/static/index.html:272",
+        "Biological_Age_Prediction/main.py:38",
+        "Biological_Age_Prediction/xgb_model_reg.pkl:feature_names_in_",
+        "Biological_age/Modelapi.py:44",
+        "Biological_age/scaler.pkl:feature_names_in_"
+      ],
+      "models": [
+        "llm_insight",
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "required_by": [
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "specialties": [
+        "Hematology",
+        "Preventive & Longevity Medicine"
+      ],
+      "conditions": [
+        "Infection / inflammation",
+        "Biological aging (PhenoAge-style)"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": true,
+        "covariate": false,
+        "note": "Insight 10^3/uL; bioage_v2 10^9/L (numerically equal).",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "hemoglobin",
+      "name": "Hemoglobin",
+      "abbreviations": [
+        "Hb",
+        "Hgb"
+      ],
+      "aliases": [
+        "hemoglobin",
+        "Hemoglobin"
+      ],
+      "units": {
+        "canonical": "g/dL",
+        "accepted": [
+          "g/dL"
+        ],
+        "conversions": {
+          "g/L": {
+            "factor": 10,
+            "op": "multiply",
+            "from": "g/dL"
+          }
+        }
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:242",
+          "raw": "14-18",
+          "low": 14.0,
+          "high": 18.0,
+          "unit": "g/dL",
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:242",
+          "raw": "12-15",
+          "low": 12.0,
+          "high": 15.0,
+          "unit": "g/dL",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:64",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:242",
+        "combined/static/index.html:274"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Hematology"
+      ],
+      "conditions": [
+        "Anemia"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "mcv",
+      "name": "Mean corpuscular volume",
+      "abbreviations": [
+        "MCV"
+      ],
+      "aliases": [
+        "mcv",
+        "MCV",
+        "MCV_fL",
+        "mcv_fl"
+      ],
+      "units": {
+        "canonical": "fL",
+        "accepted": [
+          "fL",
+          "fL (not stated in repo)"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:247",
+          "raw": "80-100",
+          "low": 80.0,
+          "high": 100.0,
+          "unit": "fL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:65",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:247",
+        "combined/static/index.html:271",
+        "Biological_Age_Prediction/main.py:35",
+        "Biological_Age_Prediction/xgb_model_reg.pkl:feature_names_in_",
+        "Biological_age/Modelapi.py:41",
+        "Biological_age/scaler.pkl:feature_names_in_"
+      ],
+      "models": [
+        "llm_insight",
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "required_by": [
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "specialties": [
+        "Hematology",
+        "Preventive & Longevity Medicine"
+      ],
+      "conditions": [
+        "Anemia (micro/macrocytic classification)",
+        "Biological aging (PhenoAge-style)"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "rdw",
+      "name": "Red cell distribution width",
+      "abbreviations": [
+        "RDW"
+      ],
+      "aliases": [
+        "rdw",
+        "RDW",
+        "RDW_percent",
+        "rdw_percent"
+      ],
+      "units": {
+        "canonical": "%",
+        "accepted": [
+          "%",
+          "% (not stated in repo)"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:251",
+          "raw": "11.5-14.5",
+          "low": 11.5,
+          "high": 14.5,
+          "unit": "%",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:66",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:251",
+        "combined/static/index.html:272",
+        "Biological_Age_Prediction/main.py:36",
+        "Biological_Age_Prediction/xgb_model_reg.pkl:feature_names_in_",
+        "Biological_age/Modelapi.py:42",
+        "Biological_age/scaler.pkl:feature_names_in_"
+      ],
+      "models": [
+        "llm_insight",
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "required_by": [
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "specialties": [
+        "Hematology",
+        "Preventive & Longevity Medicine"
+      ],
+      "conditions": [
+        "Anemia",
+        "Biological aging (PhenoAge-style)"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "lymphocytes",
+      "name": "Lymphocytes (%)",
+      "abbreviations": [
+        "LYM%"
+      ],
+      "aliases": [
+        "lymphocyte percentage",
+        "lymphocytes",
+        "Lymphocytes",
+        "lymph",
+        "Lymphocyte_percent",
+        "lymphocyte_percent"
+      ],
+      "units": {
+        "canonical": "%",
+        "accepted": [
+          "%",
+          "% (not stated in repo)"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:255",
+          "raw": "20-40",
+          "low": 20.0,
+          "high": 40.0,
+          "unit": "%",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:67",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:255",
+        "combined/static/index.html:271",
+        "Biological_Age_Prediction/main.py:34",
+        "Biological_Age_Prediction/xgb_model_reg.pkl:feature_names_in_",
+        "Biological_age/Modelapi.py:40",
+        "Biological_age/scaler.pkl:feature_names_in_"
+      ],
+      "models": [
+        "llm_insight",
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "required_by": [
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "specialties": [
+        "Hematology",
+        "Preventive & Longevity Medicine"
+      ],
+      "conditions": [
+        "Immune status",
+        "Biological aging (PhenoAge-style)"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "bioage_v2 scaler Lymphocyte_percent mean 38.35, SD 30.71 - SD unusually large for a percentage; training data units should be checked.",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "fasting_blood_sugar",
+      "name": "Fasting plasma glucose",
+      "abbreviations": [
+        "FBS",
+        "FPG"
+      ],
+      "aliases": [
+        "fasting glucose",
+        "glucose",
+        "fasting_blood_sugar",
+        "Fasting glucose",
+        "glucose_mmol",
+        "Glucose_mmolL",
+        "glucose_mmoll"
+      ],
+      "units": {
+        "canonical": "mg/dL",
+        "accepted": [
+          "mg/dL",
+          "mmol/L"
+        ],
+        "conversions": {
+          "mmol/L": {
+            "factor": 18.016,
+            "op": "divide",
+            "from": "mg/dL",
+            "note": "used in combined/static/index.html:312"
+          }
+        }
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:259",
+          "raw": "<92",
+          "low": null,
+          "high": 92.0,
+          "unit": "mg/dL",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:70",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:259",
+        "combined/static/index.html:270",
+        "Biological_Age_Prediction/main.py:32",
+        "Biological_Age_Prediction/xgb_model_reg.pkl:feature_names_in_",
+        "Biological_age/Modelapi.py:38",
+        "Biological_age/scaler.pkl:feature_names_in_"
+      ],
+      "models": [
+        "llm_insight",
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "required_by": [
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "specialties": [
+        "Endocrinology",
+        "Preventive & Longevity Medicine"
+      ],
+      "conditions": [
+        "Diabetes mellitus",
+        "Prediabetes",
+        "Biological aging (PhenoAge-style)"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": true,
+        "covariate": false,
+        "note": "Insight field is fasting glucose in mg/dL; models use glucose mmol/L (not explicitly 'fasting'). bioage_v2 scaler mean 7.09 mmol/L.",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "hb1ac",
+      "name": "Hemoglobin A1c",
+      "abbreviations": [
+        "HbA1c"
+      ],
+      "aliases": [
+        "glycated hemoglobin",
+        "hb1ac",
+        "HbA1c"
+      ],
+      "units": {
+        "canonical": "%",
+        "accepted": [
+          "%"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:263",
+          "raw": "4.0-5.6",
+          "low": 4.0,
+          "high": 5.6,
+          "unit": "%",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:71",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:263",
+        "combined/static/index.html:275"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [
+        "Diabetes mellitus",
+        "Prediabetes"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "Field name 'hb1ac' is a misspelling of HbA1c.",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "insulin",
+      "name": "Insulin (fasting)",
+      "abbreviations": [],
+      "aliases": [
+        "insulin",
+        "Insulin"
+      ],
+      "units": {
+        "canonical": "uIU/mL",
+        "accepted": [
+          "µIU/mL",
+          "uIU/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:267",
+          "raw": "<17",
+          "low": null,
+          "high": 17.0,
+          "unit": "uIU/mL",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:267",
+          "raw": "1-17.5",
+          "low": 1.0,
+          "high": 17.5,
+          "unit": "uIU/mL",
+          "sex": "children",
+          "age_min": 0,
+          "age_max": 17,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:72",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:267",
+        "combined/static/index.html:275"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [
+        "Insulin resistance"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "c_peptide",
+      "name": "C-peptide",
+      "abbreviations": [],
+      "aliases": [
+        "c_peptide"
+      ],
+      "units": {
+        "canonical": "ng/mL",
+        "accepted": [
+          "ng/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:272",
+          "raw": "0.78-5.19",
+          "low": 0.78,
+          "high": 5.19,
+          "unit": "ng/mL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:73",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:272"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [
+        "Diabetes mellitus (beta-cell function)"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "homa_ir",
+      "name": "HOMA-IR",
+      "abbreviations": [
+        "HOMA-IR"
+      ],
+      "aliases": [
+        "homeostatic model assessment of insulin resistance",
+        "homa_ir"
+      ],
+      "units": {
+        "canonical": "index",
+        "accepted": [
+          "index"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:276",
+          "raw": "<2",
+          "low": null,
+          "high": 2.0,
+          "unit": "index",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:74",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:276"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [
+        "Insulin resistance"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "total_cholesterol",
+      "name": "Total cholesterol",
+      "abbreviations": [
+        "TC"
+      ],
+      "aliases": [
+        "total_cholesterol",
+        "Total cholesterol",
+        "cholesterol_issue (qualitative risk flag)"
+      ],
+      "units": {
+        "canonical": "mg/dL",
+        "accepted": [
+          "mg/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:280",
+          "raw": "<200",
+          "low": null,
+          "high": 200.0,
+          "unit": "mg/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:77",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:280",
+        "combined/static/index.html:276",
+        "ProWellChatDoc/app.py:286"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Cardiology"
+      ],
+      "conditions": [
+        "Dyslipidemia",
+        "Atherosclerotic cardiovascular disease risk"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "ldl",
+      "name": "LDL cholesterol",
+      "abbreviations": [
+        "LDL-C"
+      ],
+      "aliases": [
+        "ldl",
+        "LDL"
+      ],
+      "units": {
+        "canonical": "mg/dL",
+        "accepted": [
+          "mg/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:284",
+          "raw": "<100",
+          "low": null,
+          "high": 100.0,
+          "unit": "mg/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:78",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:284",
+        "combined/static/index.html:276"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Cardiology"
+      ],
+      "conditions": [
+        "Dyslipidemia",
+        "Atherosclerotic cardiovascular disease risk"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "hdl",
+      "name": "HDL cholesterol",
+      "abbreviations": [
+        "HDL-C"
+      ],
+      "aliases": [
+        "HDL direct",
+        "hdl",
+        "HDL"
+      ],
+      "units": {
+        "canonical": "mg/dL",
+        "accepted": [
+          "mg/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:288",
+          "raw": ">44",
+          "low": 44.0,
+          "high": null,
+          "unit": "mg/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:79",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:288",
+        "combined/static/index.html:276"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Cardiology"
+      ],
+      "conditions": [
+        "Dyslipidemia",
+        "Atherosclerotic cardiovascular disease risk"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "cholesterol_hdl_ratio",
+      "name": "Total cholesterol/HDL ratio",
+      "abbreviations": [
+        "TC/HDL"
+      ],
+      "aliases": [
+        "cholesterol_hdl_ratio"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:292",
+          "raw": "2-5",
+          "low": 2.0,
+          "high": 5.0,
+          "unit": "",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:80",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:292"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Cardiology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "triglycerides",
+      "name": "Triglycerides",
+      "abbreviations": [
+        "TG"
+      ],
+      "aliases": [
+        "triglycerides",
+        "Triglycerides"
+      ],
+      "units": {
+        "canonical": "mg/dL",
+        "accepted": [
+          "mg/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:296",
+          "raw": "<150",
+          "low": null,
+          "high": 150.0,
+          "unit": "mg/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:81",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:296",
+        "combined/static/index.html:276"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Cardiology"
+      ],
+      "conditions": [
+        "Hypertriglyceridemia"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "apo_a1",
+      "name": "Apolipoprotein A-1",
+      "abbreviations": [
+        "ApoA1"
+      ],
+      "aliases": [
+        "apo_a1"
+      ],
+      "units": {
+        "canonical": "umol/L",
+        "accepted": [
+          "umol/L"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:300",
+          "raw": "37.1-72.1",
+          "low": 37.1,
+          "high": 72.1,
+          "unit": "umol/L",
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:300",
+          "raw": "38.6-80.3",
+          "low": 38.6,
+          "high": 80.3,
+          "unit": "umol/L",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:82",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:300"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Cardiology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "Unit umol/L is unusual for ApoA1 (commonly mg/dL or g/L); default 60 and range 37.1-72.1 umol/L - verify.",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "apo_b",
+      "name": "Apolipoprotein B",
+      "abbreviations": [
+        "ApoB"
+      ],
+      "aliases": [
+        "apo_b"
+      ],
+      "units": {
+        "canonical": "mg/dL",
+        "accepted": [
+          "mg/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:305",
+          "raw": "80-155",
+          "low": 80.0,
+          "high": 155.0,
+          "unit": "mg/dL",
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:305",
+          "raw": "75-150",
+          "low": 75.0,
+          "high": 150.0,
+          "unit": "mg/dL",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:83",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:305"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Cardiology"
+      ],
+      "conditions": [
+        "Atherosclerotic cardiovascular disease risk"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "apo_ratio",
+      "name": "ApoB/ApoA-1 ratio",
+      "abbreviations": [],
+      "aliases": [
+        "apo_ratio"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:310",
+          "raw": "0.3-1.0",
+          "low": 0.3,
+          "high": 1.0,
+          "unit": "",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:84",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:310"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Cardiology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "albumin",
+      "name": "Albumin (serum)",
+      "abbreviations": [
+        "ALB"
+      ],
+      "aliases": [
+        "albumin",
+        "Albumin",
+        "albumin_gL",
+        "Albumin_gL",
+        "albumin_gl"
+      ],
+      "units": {
+        "canonical": "g/dL",
+        "accepted": [
+          "g/dL",
+          "g/L"
+        ],
+        "conversions": {
+          "g/L": {
+            "factor": 10,
+            "op": "multiply",
+            "from": "g/dL",
+            "note": "used in combined/static/index.html:312"
+          }
+        }
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:314",
+          "raw": "3.5-5.2",
+          "low": 3.5,
+          "high": 5.2,
+          "unit": "g/dL",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 60,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:314",
+          "raw": "2.9-4.6",
+          "low": 2.9,
+          "high": 4.6,
+          "unit": "g/dL",
+          "sex": "all",
+          "age_min": 60,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:87",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:314",
+        "combined/static/index.html:270",
+        "Biological_Age_Prediction/main.py:30",
+        "Biological_Age_Prediction/xgb_model_reg.pkl:feature_names_in_",
+        "Biological_age/Modelapi.py:36",
+        "Biological_age/scaler.pkl:feature_names_in_"
+      ],
+      "models": [
+        "llm_insight",
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "required_by": [
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "specialties": [
+        "Gastroenterology & Hepatology",
+        "Preventive & Longevity Medicine"
+      ],
+      "conditions": [
+        "Liver disease",
+        "Malnutrition",
+        "Biological aging (PhenoAge-style)"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": true,
+        "covariate": false,
+        "note": "Insight g/dL (age-stratified range); both bioage models g/L.",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "total_protein",
+      "name": "Total protein",
+      "abbreviations": [
+        "TP"
+      ],
+      "aliases": [
+        "total_protein"
+      ],
+      "units": {
+        "canonical": "g/dL",
+        "accepted": [
+          "g/dL"
+        ],
+        "conversions": {
+          "g/L": {
+            "factor": 10,
+            "op": "multiply",
+            "from": "g/dL"
+          }
+        }
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:319",
+          "raw": "6.6-8.8",
+          "low": 6.6,
+          "high": 8.8,
+          "unit": "g/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:88",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:319"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Gastroenterology & Hepatology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "alt",
+      "name": "Alanine aminotransferase",
+      "abbreviations": [
+        "ALT",
+        "SGPT"
+      ],
+      "aliases": [
+        "alt",
+        "ALT"
+      ],
+      "units": {
+        "canonical": "U/L",
+        "accepted": [
+          "U/L"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:323",
+          "raw": "10-50",
+          "low": 10.0,
+          "high": 50.0,
+          "unit": "U/L",
+          "sex": "male",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:323",
+          "raw": "10-35",
+          "low": 10.0,
+          "high": 35.0,
+          "unit": "U/L",
+          "sex": "female",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:89",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:323",
+        "combined/static/index.html:277"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Gastroenterology & Hepatology"
+      ],
+      "conditions": [
+        "Liver injury"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "ast",
+      "name": "Aspartate aminotransferase",
+      "abbreviations": [
+        "AST",
+        "SGOT"
+      ],
+      "aliases": [
+        "ast",
+        "AST"
+      ],
+      "units": {
+        "canonical": "U/L",
+        "accepted": [
+          "U/L"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:328",
+          "raw": "<50",
+          "low": null,
+          "high": 50.0,
+          "unit": "U/L",
+          "sex": "male",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:328",
+          "raw": "<35",
+          "low": null,
+          "high": 35.0,
+          "unit": "U/L",
+          "sex": "female",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:90",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:328",
+        "combined/static/index.html:277"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Gastroenterology & Hepatology"
+      ],
+      "conditions": [
+        "Liver injury",
+        "Liver fibrosis"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "alp",
+      "name": "Alkaline phosphatase",
+      "abbreviations": [
+        "ALP",
+        "ALKP"
+      ],
+      "aliases": [
+        "alp",
+        "Alkaline phosphatase",
+        "ALKP_U_L",
+        "alkp_ul"
+      ],
+      "units": {
+        "canonical": "U/L",
+        "accepted": [
+          "U/L",
+          "U/L (not stated in repo)"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:333",
+          "raw": "40-129",
+          "low": 40.0,
+          "high": 129.0,
+          "unit": "U/L",
+          "sex": "male",
+          "age_min": 19,
+          "age_max": 120,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:333",
+          "raw": "35-104",
+          "low": 35.0,
+          "high": 104.0,
+          "unit": "U/L",
+          "sex": "female",
+          "age_min": 17,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:91",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:333",
+        "combined/static/index.html:272",
+        "Biological_Age_Prediction/main.py:37",
+        "Biological_Age_Prediction/xgb_model_reg.pkl:feature_names_in_",
+        "Biological_age/Modelapi.py:43",
+        "Biological_age/scaler.pkl:feature_names_in_"
+      ],
+      "models": [
+        "llm_insight",
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "required_by": [
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "specialties": [
+        "Gastroenterology & Hepatology",
+        "Endocrinology",
+        "Preventive & Longevity Medicine"
+      ],
+      "conditions": [
+        "Cholestatic liver disease",
+        "Bone disorders",
+        "Biological aging (PhenoAge-style)"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "ggt",
+      "name": "Gamma-glutamyl transferase",
+      "abbreviations": [
+        "GGT"
+      ],
+      "aliases": [
+        "ggt",
+        "GGT"
+      ],
+      "units": {
+        "canonical": "U/L",
+        "accepted": [
+          "U/L"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:338",
+          "raw": "5-36",
+          "low": 5.0,
+          "high": 36.0,
+          "unit": "U/L",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:92",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:338",
+        "combined/static/index.html:277"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Gastroenterology & Hepatology"
+      ],
+      "conditions": [
+        "Cholestasis / alcohol-related liver injury"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "ld",
+      "name": "Lactate dehydrogenase",
+      "abbreviations": [
+        "LDH",
+        "LD"
+      ],
+      "aliases": [
+        "ld"
+      ],
+      "units": {
+        "canonical": "U/L",
+        "accepted": [
+          "U/L"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:342",
+          "raw": "140-280",
+          "low": 140.0,
+          "high": 280.0,
+          "unit": "U/L",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:93",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:342"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Gastroenterology & Hepatology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "Field 'ld' represents LDH.",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "globulin",
+      "name": "Globulin",
+      "abbreviations": [],
+      "aliases": [
+        "globulin"
+      ],
+      "units": {
+        "canonical": "g/dL",
+        "accepted": [
+          "g/dL"
+        ],
+        "conversions": {
+          "g/L": {
+            "factor": 10,
+            "op": "multiply",
+            "from": "g/dL"
+          }
+        }
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:346",
+          "raw": "2.5-3.5",
+          "low": 2.5,
+          "high": 3.5,
+          "unit": "g/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:94",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:346"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Gastroenterology & Hepatology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "albumin_globulin_ratio",
+      "name": "Albumin/globulin ratio",
+      "abbreviations": [
+        "A/G"
+      ],
+      "aliases": [
+        "albumin_globulin_ratio"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:350",
+          "raw": "0.9-2.2",
+          "low": 0.9,
+          "high": 2.2,
+          "unit": "",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:95",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:350"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Gastroenterology & Hepatology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "magnesium",
+      "name": "Magnesium",
+      "abbreviations": [
+        "Mg"
+      ],
+      "aliases": [
+        "magnesium"
+      ],
+      "units": {
+        "canonical": "mg/dL",
+        "accepted": [
+          "mg/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:354",
+          "raw": "1.7-2.4",
+          "low": 1.7,
+          "high": 2.4,
+          "unit": "mg/dL",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:96",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:354"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Gastroenterology & Hepatology",
+        "Clinical Nutrition & Toxicology",
+        "Endocrinology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "Placed in Liver Function schema section but prompt lists it under Mineral and Bone Health.",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "total_bilirubin",
+      "name": "Total bilirubin",
+      "abbreviations": [
+        "TBIL"
+      ],
+      "aliases": [
+        "total_bilirubin",
+        "Total bilirubin"
+      ],
+      "units": {
+        "canonical": "mg/dL",
+        "accepted": [
+          "mg/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:358",
+          "raw": "0.1-1.1",
+          "low": 0.1,
+          "high": 1.1,
+          "unit": "mg/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:97",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:358",
+        "combined/static/index.html:277"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Gastroenterology & Hepatology"
+      ],
+      "conditions": [
+        "Hyperbilirubinemia / jaundice"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "direct_bilirubin",
+      "name": "Direct bilirubin",
+      "abbreviations": [
+        "DBIL"
+      ],
+      "aliases": [
+        "conjugated bilirubin",
+        "direct_bilirubin"
+      ],
+      "units": {
+        "canonical": "mg/dL",
+        "accepted": [
+          "mg/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:362",
+          "raw": "<0.6",
+          "low": null,
+          "high": 0.6,
+          "unit": "mg/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:98",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:362"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Gastroenterology & Hepatology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "indirect_bilirubin",
+      "name": "Indirect bilirubin",
+      "abbreviations": [],
+      "aliases": [
+        "unconjugated bilirubin",
+        "indirect_bilirubin"
+      ],
+      "units": {
+        "canonical": "mg/dL",
+        "accepted": [
+          "mg/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:366",
+          "raw": "0.1-1.0",
+          "low": 0.1,
+          "high": 1.0,
+          "unit": "mg/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:99",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:366"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Gastroenterology & Hepatology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "ammonia",
+      "name": "Ammonia",
+      "abbreviations": [
+        "NH3"
+      ],
+      "aliases": [
+        "ammonia"
+      ],
+      "units": {
+        "canonical": "µg/dL",
+        "accepted": [
+          "µg/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:370",
+          "raw": "15-50",
+          "low": 15.0,
+          "high": 50.0,
+          "unit": "µg/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:100",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:370"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Gastroenterology & Hepatology"
+      ],
+      "conditions": [
+        "Hepatic encephalopathy"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "hs_crp",
+      "name": "C-reactive protein (high-sensitivity)",
+      "abbreviations": [
+        "hs-CRP",
+        "CRP"
+      ],
+      "aliases": [
+        "C-reactive protein",
+        "hs_crp",
+        "hs-CRP",
+        "lncrp",
+        "CRP_mg_dL",
+        "crp_mgdl"
+      ],
+      "units": {
+        "canonical": "mg/L",
+        "accepted": [
+          "mg/L",
+          "ln(mg/dL) per field description",
+          "mg/dL"
+        ],
+        "conversions": {
+          "mg/dL": {
+            "factor": 10,
+            "op": "divide",
+            "from": "mg/L",
+            "note": "used in combined/static/index.html:311 (CRP_LN_DIVISOR); whether model training data were truly mg/dL needs validation"
+          }
+        }
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:374",
+          "raw": "<3",
+          "low": null,
+          "high": 3.0,
+          "unit": "mg/L",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:103",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:374",
+        "combined/static/index.html:271",
+        "Biological_Age_Prediction/main.py:33",
+        "Biological_Age_Prediction/xgb_model_reg.pkl:feature_names_in_",
+        "Biological_age/Modelapi.py:39",
+        "Biological_age/scaler.pkl:feature_names_in_"
+      ],
+      "models": [
+        "llm_insight",
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "required_by": [
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "specialties": [
+        "Cardiology",
+        "Preventive & Longevity Medicine"
+      ],
+      "conditions": [
+        "Systemic inflammation",
+        "Cardiovascular risk",
+        "Biological aging (PhenoAge-style)"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": true,
+        "covariate": false,
+        "note": "Insight API/UI use hs-CRP mg/L; bioage_v2 expects CRP mg/dL; bioage_xgb expects ln(CRP mg/dL) per field description. bioage_v2 scaler mean for CRP_mg_dL = 4.52 (SD 4.33): implausibly high if truly mg/dL (would be ~45 mg/L population mean) -> training data may actually be mg/L; UI /10 conversion may be wrong.",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "ck",
+      "name": "Creatine kinase",
+      "abbreviations": [
+        "CK",
+        "CPK"
+      ],
+      "aliases": [
+        "ck"
+      ],
+      "units": {
+        "canonical": "U/L",
+        "accepted": [
+          "U/L"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:378",
+          "raw": "39-308",
+          "low": 39.0,
+          "high": 308.0,
+          "unit": "U/L",
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:378",
+          "raw": "26-192",
+          "low": 26.0,
+          "high": 192.0,
+          "unit": "U/L",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:104",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:378"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Cardiology"
+      ],
+      "conditions": [
+        "Muscle injury"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "ck_mb",
+      "name": "Creatine kinase-MB",
+      "abbreviations": [
+        "CK-MB"
+      ],
+      "aliases": [
+        "ck_mb"
+      ],
+      "units": {
+        "canonical": "ng/mL",
+        "accepted": [
+          "ng/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:383",
+          "raw": "0-7.2",
+          "low": 0.0,
+          "high": 7.2,
+          "unit": "ng/mL",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:105",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:383"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Cardiology"
+      ],
+      "conditions": [
+        "Myocardial injury"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "homocysteine",
+      "name": "Homocysteine",
+      "abbreviations": [
+        "Hcy"
+      ],
+      "aliases": [
+        "homocysteine",
+        "Homocysteine"
+      ],
+      "units": {
+        "canonical": "umol/L",
+        "accepted": [
+          "µmol/L",
+          "umol/L"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:387",
+          "raw": "<15",
+          "low": null,
+          "high": 15.0,
+          "unit": "umol/L",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:106",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:387",
+        "combined/static/index.html:278"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Cardiology"
+      ],
+      "conditions": [
+        "Cardiovascular risk"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "zinc",
+      "name": "Zinc",
+      "abbreviations": [
+        "Zn"
+      ],
+      "aliases": [
+        "zinc"
+      ],
+      "units": {
+        "canonical": "ug/dL",
+        "accepted": [
+          "µg/dL",
+          "ug/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:391",
+          "raw": "50-150",
+          "low": 50.0,
+          "high": 150.0,
+          "unit": "ug/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:109",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:391"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Clinical Nutrition & Toxicology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "copper",
+      "name": "Copper",
+      "abbreviations": [
+        "Cu"
+      ],
+      "aliases": [
+        "copper"
+      ],
+      "units": {
+        "canonical": "ug/dL",
+        "accepted": [
+          "µg/dL",
+          "ug/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:395",
+          "raw": "64-140",
+          "low": 64.0,
+          "high": 140.0,
+          "unit": "ug/dL",
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:395",
+          "raw": "70-159",
+          "low": 70.0,
+          "high": 159.0,
+          "unit": "ug/dL",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:110",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:395"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Clinical Nutrition & Toxicology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "selenium",
+      "name": "Selenium",
+      "abbreviations": [
+        "Se"
+      ],
+      "aliases": [
+        "selenium"
+      ],
+      "units": {
+        "canonical": "ug/L",
+        "accepted": [
+          "µg/L",
+          "ug/L"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:400",
+          "raw": "460-1430",
+          "low": 460.0,
+          "high": 1430.0,
+          "unit": "ug/L",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:111",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:400"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Clinical Nutrition & Toxicology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "Range 460-1430 ug/L and default 500 ug/L look high vs common serum selenium units; verify unit (possibly nmol/L).",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "iron",
+      "name": "Serum iron",
+      "abbreviations": [
+        "Fe"
+      ],
+      "aliases": [
+        "iron",
+        "Iron"
+      ],
+      "units": {
+        "canonical": "ug/dL",
+        "accepted": [
+          "µg/dL",
+          "ug/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:404",
+          "raw": "65-175",
+          "low": 65.0,
+          "high": 175.0,
+          "unit": "ug/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:114",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:404",
+        "combined/static/index.html:278"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Hematology"
+      ],
+      "conditions": [
+        "Iron deficiency / overload"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "tibc",
+      "name": "Total iron-binding capacity",
+      "abbreviations": [
+        "TIBC"
+      ],
+      "aliases": [
+        "tibc"
+      ],
+      "units": {
+        "canonical": "ug/dL",
+        "accepted": [
+          "µg/dL",
+          "ug/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:408",
+          "raw": "250-400",
+          "low": 250.0,
+          "high": 400.0,
+          "unit": "ug/dL",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:115",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:408"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Hematology"
+      ],
+      "conditions": [
+        "Iron deficiency"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "transferrin",
+      "name": "Transferrin",
+      "abbreviations": [],
+      "aliases": [
+        "transferrin"
+      ],
+      "units": {
+        "canonical": "mg/dL",
+        "accepted": [
+          "mg/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:412",
+          "raw": "174-364",
+          "low": 174.0,
+          "high": 364.0,
+          "unit": "mg/dL",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:116",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:412"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Hematology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "vitamin_d",
+      "name": "Vitamin D (25-OH)",
+      "abbreviations": [
+        "25(OH)D"
+      ],
+      "aliases": [
+        "vitamin_d",
+        "Vitamin D"
+      ],
+      "units": {
+        "canonical": "ng/mL",
+        "accepted": [
+          "ng/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:416",
+          "raw": "30-150",
+          "low": 30.0,
+          "high": 150.0,
+          "unit": "ng/mL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:119",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:416",
+        "combined/static/index.html:278"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Clinical Nutrition",
+        "Endocrinology"
+      ],
+      "conditions": [
+        "Vitamin D deficiency"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "vitamin_b12",
+      "name": "Vitamin B12",
+      "abbreviations": [
+        "B12"
+      ],
+      "aliases": [
+        "cobalamin",
+        "vitamin_b12",
+        "Vitamin B12"
+      ],
+      "units": {
+        "canonical": "pg/mL",
+        "accepted": [
+          "pg/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:420",
+          "raw": "187-883",
+          "low": 187.0,
+          "high": 883.0,
+          "unit": "pg/mL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:120",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:420",
+        "combined/static/index.html:278"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Clinical Nutrition"
+      ],
+      "conditions": [
+        "Vitamin B12 deficiency"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "total_testosterone",
+      "name": "Total testosterone",
+      "abbreviations": [
+        "TT"
+      ],
+      "aliases": [
+        "total_testosterone"
+      ],
+      "units": {
+        "canonical": "ng/dL",
+        "accepted": [
+          "ng/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:424",
+          "raw": "240-870",
+          "low": 240.0,
+          "high": 870.0,
+          "unit": "ng/dL",
+          "sex": "male",
+          "age_min": 21,
+          "age_max": 49,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:424",
+          "raw": "221-715",
+          "low": 221.0,
+          "high": 715.0,
+          "unit": "ng/dL",
+          "sex": "male",
+          "age_min": 50,
+          "age_max": 120,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:424",
+          "raw": "14-53",
+          "low": 14.0,
+          "high": 53.0,
+          "unit": "ng/dL",
+          "sex": "female",
+          "age_min": 21,
+          "age_max": 49,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:424",
+          "raw": "12-36",
+          "low": 12.0,
+          "high": 36.0,
+          "unit": "ng/dL",
+          "sex": "female",
+          "age_min": 50,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:123",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:424"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [
+        "Hypogonadism (male)"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "free_testosterone",
+      "name": "Free testosterone",
+      "abbreviations": [
+        "FT"
+      ],
+      "aliases": [
+        "free_testosterone"
+      ],
+      "units": {
+        "canonical": "pg/mL",
+        "accepted": [
+          "pg/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:431",
+          "raw": "8-34",
+          "low": 8.0,
+          "high": 34.0,
+          "unit": "pg/mL",
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:431",
+          "raw": "<4.4",
+          "low": null,
+          "high": 4.4,
+          "unit": "pg/mL",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:124",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:431"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "estrogen",
+      "name": "Estradiol",
+      "abbreviations": [
+        "E2"
+      ],
+      "aliases": [
+        "estrogen"
+      ],
+      "units": {
+        "canonical": "pg/mL",
+        "accepted": [
+          "pg/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:436",
+          "raw": "30-400",
+          "low": 30.0,
+          "high": 400.0,
+          "unit": "pg/mL",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 50,
+          "note": "varies with cycle"
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:436",
+          "raw": "0-30",
+          "low": 0.0,
+          "high": 30.0,
+          "unit": "pg/mL",
+          "sex": "female",
+          "age_min": 50,
+          "age_max": 120,
+          "note": "postmenopausal"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:125",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:436"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "Field 'estrogen' described as Estrogen / Estradiol; ranges female-only.",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "progesterone",
+      "name": "Progesterone",
+      "abbreviations": [],
+      "aliases": [
+        "progesterone"
+      ],
+      "units": {
+        "canonical": "ng/mL",
+        "accepted": [
+          "ng/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:441",
+          "raw": "0-1",
+          "low": 0.0,
+          "high": 1.0,
+          "unit": "ng/mL",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 50,
+          "note": "follicular phase"
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:441",
+          "raw": "5-20",
+          "low": 5.0,
+          "high": 20.0,
+          "unit": "ng/mL",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 50,
+          "note": "luteal phase"
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:441",
+          "raw": "0.09-0.78",
+          "low": 0.09,
+          "high": 0.78,
+          "unit": "ng/mL",
+          "sex": "female",
+          "age_min": 50,
+          "age_max": 120,
+          "note": "postmenopause"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:126",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:441"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "Female-only, phase-specific ranges; no male range.",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "dhea_s",
+      "name": "DHEA-sulfate",
+      "abbreviations": [
+        "DHEA-S"
+      ],
+      "aliases": [
+        "dhea_s"
+      ],
+      "units": {
+        "canonical": "ug/dL",
+        "accepted": [
+          "µg/dL",
+          "ug/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:447",
+          "raw": "65.1-368",
+          "low": 65.1,
+          "high": 368.0,
+          "unit": "ug/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:127",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:447"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "shbg",
+      "name": "Sex hormone-binding globulin",
+      "abbreviations": [
+        "SHBG"
+      ],
+      "aliases": [
+        "shbg"
+      ],
+      "units": {
+        "canonical": "nmol/L",
+        "accepted": [
+          "nmol/L"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:451",
+          "raw": "11-78",
+          "low": 11.0,
+          "high": 78.0,
+          "unit": "nmol/L",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": "values <11 considered low, >78 high"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:128",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:451"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "lh",
+      "name": "Luteinizing hormone",
+      "abbreviations": [
+        "LH"
+      ],
+      "aliases": [
+        "lh"
+      ],
+      "units": {
+        "canonical": "mIU/mL",
+        "accepted": [
+          "mIU/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:455",
+          "raw": "2.1-11.2",
+          "low": 2.1,
+          "high": 11.2,
+          "unit": "mIU/mL",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "note": "follicular phase"
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:455",
+          "raw": "20-95",
+          "low": 20.0,
+          "high": 95.0,
+          "unit": "mIU/mL",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "note": "mid-cycle peak"
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:455",
+          "raw": "1.2-11.2",
+          "low": 1.2,
+          "high": 11.2,
+          "unit": "mIU/mL",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "note": "luteal phase"
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:455",
+          "raw": "10-60",
+          "low": 10.0,
+          "high": 60.0,
+          "unit": "mIU/mL",
+          "sex": "female",
+          "age_min": 51,
+          "age_max": 120,
+          "note": "postmenopausal"
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:455",
+          "raw": "1.1-10",
+          "low": 1.1,
+          "high": 10.0,
+          "unit": "mIU/mL",
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:129",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:455"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [
+        "Gonadal / pituitary disorders"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "fsh",
+      "name": "Follicle-stimulating hormone",
+      "abbreviations": [
+        "FSH"
+      ],
+      "aliases": [
+        "fsh"
+      ],
+      "units": {
+        "canonical": "mIU/mL",
+        "accepted": [
+          "mIU/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:463",
+          "raw": "2.5-10.2",
+          "low": 2.5,
+          "high": 10.2,
+          "unit": "mIU/mL",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "note": "follicular phase"
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:463",
+          "raw": "3.4-33.4",
+          "low": 3.4,
+          "high": 33.4,
+          "unit": "mIU/mL",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "note": "mid-cycle peak"
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:463",
+          "raw": "1.5-9.1",
+          "low": 1.5,
+          "high": 9.1,
+          "unit": "mIU/mL",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "note": "luteal phase"
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:463",
+          "raw": "16-120",
+          "low": 16.0,
+          "high": 120.0,
+          "unit": "mIU/mL",
+          "sex": "female",
+          "age_min": 51,
+          "age_max": 120,
+          "note": "postmenopausal"
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:463",
+          "raw": "1-9.3",
+          "low": 1.0,
+          "high": 9.3,
+          "unit": "mIU/mL",
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:130",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:463"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [
+        "Menopause / gonadal failure"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "tsh",
+      "name": "Thyroid-stimulating hormone",
+      "abbreviations": [
+        "TSH"
+      ],
+      "aliases": [
+        "tsh",
+        "TSH"
+      ],
+      "units": {
+        "canonical": "uIU/mL",
+        "accepted": [
+          "µIU/mL",
+          "uIU/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:471",
+          "raw": "0.4-4.5",
+          "low": 0.4,
+          "high": 4.5,
+          "unit": "uIU/mL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": "trimester-specific ranges exist"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:133",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:471",
+        "combined/static/index.html:278"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [
+        "Hypothyroidism / hyperthyroidism"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "free_t3",
+      "name": "Free T3",
+      "abbreviations": [
+        "FT3"
+      ],
+      "aliases": [
+        "free_t3"
+      ],
+      "units": {
+        "canonical": "pg/mL",
+        "accepted": [
+          "pg/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:475",
+          "raw": "2-4.2",
+          "low": 2.0,
+          "high": 4.2,
+          "unit": "pg/mL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:134",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:475"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [
+        "Hyperthyroidism"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "free_t4",
+      "name": "Free T4",
+      "abbreviations": [
+        "FT4"
+      ],
+      "aliases": [
+        "free_t4"
+      ],
+      "units": {
+        "canonical": "ng/dL",
+        "accepted": [
+          "ng/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:479",
+          "raw": "0.9-1.75",
+          "low": 0.9,
+          "high": 1.75,
+          "unit": "ng/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:135",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:479"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [
+        "Hypothyroidism / hyperthyroidism"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "total_t3",
+      "name": "Total T3",
+      "abbreviations": [
+        "TT3"
+      ],
+      "aliases": [
+        "total_t3"
+      ],
+      "units": {
+        "canonical": "ng/mL",
+        "accepted": [
+          "ng/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:483",
+          "raw": "0.7-2.07",
+          "low": 0.7,
+          "high": 2.07,
+          "unit": "ng/mL",
+          "sex": "all",
+          "age_min": 20,
+          "age_max": 50,
+          "note": "adults 20-50"
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:483",
+          "raw": "0.35-1.93",
+          "low": 0.35,
+          "high": 1.93,
+          "unit": "ng/mL",
+          "sex": "all",
+          "age_min": 50,
+          "age_max": 90,
+          "note": "adults 50-90"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:136",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:483"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "total_t4",
+      "name": "Total T4",
+      "abbreviations": [
+        "TT4"
+      ],
+      "aliases": [
+        "total_t4"
+      ],
+      "units": {
+        "canonical": "ug/dL",
+        "accepted": [
+          "µg/dL",
+          "ug/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:488",
+          "raw": "4.87-11.72",
+          "low": 4.87,
+          "high": 11.72,
+          "unit": "ug/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:137",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:488"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "reverse_t3",
+      "name": "Reverse T3",
+      "abbreviations": [
+        "rT3"
+      ],
+      "aliases": [
+        "reverse_t3"
+      ],
+      "units": {
+        "canonical": "ng/dL",
+        "accepted": [
+          "ng/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:492",
+          "raw": "9-24",
+          "low": 9.0,
+          "high": 24.0,
+          "unit": "ng/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": "commonly used reference (lab-specific)"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:138",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:492"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "tpo_ab",
+      "name": "Thyroid peroxidase antibodies",
+      "abbreviations": [
+        "TPO Ab",
+        "anti-TPO"
+      ],
+      "aliases": [
+        "tpo_ab"
+      ],
+      "units": {
+        "canonical": "IU/mL",
+        "accepted": [
+          "IU/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:496",
+          "raw": "0-5.61",
+          "low": 0.0,
+          "high": 5.61,
+          "unit": "IU/mL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:139",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:496"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [
+        "Autoimmune thyroiditis"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "tg_ab",
+      "name": "Thyroglobulin antibodies",
+      "abbreviations": [
+        "TG Ab",
+        "anti-Tg"
+      ],
+      "aliases": [
+        "tg_ab"
+      ],
+      "units": {
+        "canonical": "IU/mL",
+        "accepted": [
+          "IU/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:500",
+          "raw": "<115",
+          "low": null,
+          "high": 115.0,
+          "unit": "IU/mL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:140",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:500"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [
+        "Autoimmune thyroiditis"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "cortisol",
+      "name": "Cortisol",
+      "abbreviations": [],
+      "aliases": [
+        "morning cortisol",
+        "cortisol"
+      ],
+      "units": {
+        "canonical": "ug/dL",
+        "accepted": [
+          "µg/dL",
+          "ug/dL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:504",
+          "raw": "5.9-19.9",
+          "low": 5.9,
+          "high": 19.9,
+          "unit": "ug/dL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": "AM value typical; time-of-day matters"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:143",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:504"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [
+        "Adrenal insufficiency / Cushing syndrome"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "acth",
+      "name": "Adrenocorticotropic hormone",
+      "abbreviations": [
+        "ACTH"
+      ],
+      "aliases": [
+        "acth"
+      ],
+      "units": {
+        "canonical": "pg/mL",
+        "accepted": [
+          "pg/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:508",
+          "raw": "7.2-63.3",
+          "low": 7.2,
+          "high": 63.3,
+          "unit": "pg/mL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:144",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:508"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [
+        "Adrenal / pituitary disorders"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "igf1",
+      "name": "Insulin-like growth factor 1",
+      "abbreviations": [
+        "IGF-1"
+      ],
+      "aliases": [
+        "igf1"
+      ],
+      "units": {
+        "canonical": "ng/mL",
+        "accepted": [
+          "ng/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:512",
+          "raw": "75-850",
+          "low": 75.0,
+          "high": 850.0,
+          "unit": "ng/mL",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:512",
+          "raw": "80-900",
+          "low": 80.0,
+          "high": 900.0,
+          "unit": "ng/mL",
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:145",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:512"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "leptin",
+      "name": "Leptin",
+      "abbreviations": [],
+      "aliases": [
+        "leptin"
+      ],
+      "units": {
+        "canonical": "ng/mL",
+        "accepted": [
+          "ng/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:517",
+          "raw": "0.5-15",
+          "low": 0.5,
+          "high": 15.0,
+          "unit": "ng/mL",
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "note": "wide variance by adiposity; females generally higher"
+        },
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:517",
+          "raw": "2-20",
+          "low": 2.0,
+          "high": 20.0,
+          "unit": "ng/mL",
+          "sex": "female",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:146",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:517"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "adiponectin",
+      "name": "Adiponectin",
+      "abbreviations": [],
+      "aliases": [
+        "adiponectin"
+      ],
+      "units": {
+        "canonical": "µg/mL",
+        "accepted": [
+          "µg/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:522",
+          "raw": "2.5-6.0",
+          "low": 2.5,
+          "high": 6.0,
+          "unit": "µg/mL",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 120,
+          "note": "lab-dependent; values may be reported in mg/L"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:147",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:522"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "ca125",
+      "name": "Cancer antigen 125",
+      "abbreviations": [
+        "CA125"
+      ],
+      "aliases": [
+        "ca125"
+      ],
+      "units": {
+        "canonical": "U/mL",
+        "accepted": [
+          "U/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:526",
+          "raw": "<35",
+          "low": null,
+          "high": 35.0,
+          "unit": "U/mL",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:150",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:526"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Oncology"
+      ],
+      "conditions": [
+        "Ovarian cancer (monitoring)"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "ca15_3",
+      "name": "Cancer antigen 15-3",
+      "abbreviations": [
+        "CA15-3"
+      ],
+      "aliases": [
+        "ca15_3"
+      ],
+      "units": {
+        "canonical": "U/mL",
+        "accepted": [
+          "U/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:530",
+          "raw": "<35",
+          "low": null,
+          "high": 35.0,
+          "unit": "U/mL",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:151",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:530"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Oncology"
+      ],
+      "conditions": [
+        "Breast cancer (monitoring)"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "ca19_9",
+      "name": "Carbohydrate antigen 19-9",
+      "abbreviations": [
+        "CA19-9"
+      ],
+      "aliases": [
+        "ca19_9"
+      ],
+      "units": {
+        "canonical": "U/mL",
+        "accepted": [
+          "U/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:534",
+          "raw": "<37",
+          "low": null,
+          "high": 37.0,
+          "unit": "U/mL",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:152",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:534"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Oncology"
+      ],
+      "conditions": [
+        "Pancreatic cancer (monitoring)"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "psa",
+      "name": "Prostate-specific antigen",
+      "abbreviations": [
+        "PSA"
+      ],
+      "aliases": [
+        "psa"
+      ],
+      "units": {
+        "canonical": "ng/mL",
+        "accepted": [
+          "ng/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:538",
+          "raw": "0-4",
+          "low": 0.0,
+          "high": 4.0,
+          "unit": "ng/mL",
+          "sex": "male",
+          "age_min": 18,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:153",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:538"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Oncology"
+      ],
+      "conditions": [
+        "Prostate cancer"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "Male-only range.",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "cea",
+      "name": "Carcinoembryonic antigen",
+      "abbreviations": [
+        "CEA"
+      ],
+      "aliases": [
+        "cea"
+      ],
+      "units": {
+        "canonical": "ng/mL",
+        "accepted": [
+          "ng/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:542",
+          "raw": "<5",
+          "low": null,
+          "high": 5.0,
+          "unit": "ng/mL",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 120,
+          "note": "smokers may have <10"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:154",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:542"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Oncology"
+      ],
+      "conditions": [
+        "Colorectal cancer (monitoring)"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "calcitonin",
+      "name": "Calcitonin",
+      "abbreviations": [],
+      "aliases": [
+        "calcitonin"
+      ],
+      "units": {
+        "canonical": "pg/mL",
+        "accepted": [
+          "pg/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:546",
+          "raw": "<10",
+          "low": null,
+          "high": 10.0,
+          "unit": "pg/mL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": "lab-dependent; many labs use <10 pg/mL as normal"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:155",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:546"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Oncology"
+      ],
+      "conditions": [
+        "Medullary thyroid carcinoma"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "afp",
+      "name": "Alpha-fetoprotein",
+      "abbreviations": [
+        "AFP"
+      ],
+      "aliases": [
+        "afp"
+      ],
+      "units": {
+        "canonical": "ng/mL",
+        "accepted": [
+          "ng/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:550",
+          "raw": "<8.7",
+          "low": null,
+          "high": 8.7,
+          "unit": "ng/mL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:156",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:550"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Oncology"
+      ],
+      "conditions": [
+        "Hepatocellular carcinoma / germ cell tumors"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "tnf",
+      "name": "Tumor necrosis factor",
+      "abbreviations": [
+        "TNF"
+      ],
+      "aliases": [
+        "TNF-alpha",
+        "tnf"
+      ],
+      "units": {
+        "canonical": "pg/mL",
+        "accepted": [
+          "pg/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:554",
+          "raw": "0-8.1",
+          "low": 0.0,
+          "high": 8.1,
+          "unit": "pg/mL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": "assay-dependent"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:157",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:554"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Oncology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "ana",
+      "name": "Antinuclear antibodies",
+      "abbreviations": [
+        "ANA"
+      ],
+      "aliases": [
+        "ana"
+      ],
+      "units": {
+        "canonical": "titer",
+        "accepted": [
+          "titer"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:558",
+          "raw": "<1:80",
+          "low": null,
+          "high": null,
+          "unit": "titer",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": "interpretation requires pattern and titre"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:160",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:558"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Immunology & Rheumatology"
+      ],
+      "conditions": [
+        "Systemic autoimmune disease (e.g. SLE)"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "Float input but reference '<1:80' titer; not numerically comparable.",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "ige",
+      "name": "Immunoglobulin E (total)",
+      "abbreviations": [
+        "IgE"
+      ],
+      "aliases": [
+        "ige"
+      ],
+      "units": {
+        "canonical": "IU/mL",
+        "accepted": [
+          "IU/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:562",
+          "raw": "0-200",
+          "low": 0.0,
+          "high": 200.0,
+          "unit": "IU/mL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:161",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:562"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Immunology & Rheumatology"
+      ],
+      "conditions": [
+        "Allergic / atopic disease"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "igg",
+      "name": "Immunoglobulin G",
+      "abbreviations": [
+        "IgG"
+      ],
+      "aliases": [
+        "igg"
+      ],
+      "units": {
+        "canonical": "g/L",
+        "accepted": [
+          "g/L"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:566",
+          "raw": "7-16",
+          "low": 7.0,
+          "high": 16.0,
+          "unit": "g/L",
+          "sex": "all",
+          "age_min": 18,
+          "age_max": 120,
+          "note": "lab-dependent; pediatric ranges differ"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:162",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:566"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Immunology & Rheumatology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "anti_ccp",
+      "name": "Anti-cyclic citrullinated peptide antibodies",
+      "abbreviations": [
+        "anti-CCP"
+      ],
+      "aliases": [
+        "anti_ccp"
+      ],
+      "units": {
+        "canonical": "U/mL",
+        "accepted": [
+          "U/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:570",
+          "raw": "<17",
+          "low": null,
+          "high": 17.0,
+          "unit": "U/mL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:163",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:570"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Immunology & Rheumatology"
+      ],
+      "conditions": [
+        "Rheumatoid arthritis"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "dsdna",
+      "name": "Anti-double-stranded DNA antibodies",
+      "abbreviations": [
+        "anti-dsDNA"
+      ],
+      "aliases": [
+        "dsdna"
+      ],
+      "units": {
+        "canonical": "U/mL",
+        "accepted": [
+          "U/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:574",
+          "raw": "0-6",
+          "low": 0.0,
+          "high": 6.0,
+          "unit": "U/mL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": "7-12 borderline, >12 positive (lab dependent)"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:164",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:574"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Immunology & Rheumatology"
+      ],
+      "conditions": [
+        "Systemic lupus erythematosus"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "ssa_ssb",
+      "name": "Anti-SSA/SSB antibodies",
+      "abbreviations": [
+        "SSA/SSB",
+        "Ro/La"
+      ],
+      "aliases": [
+        "ssa_ssb"
+      ],
+      "units": {
+        "canonical": "U/mL",
+        "accepted": [
+          "U/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:578",
+          "raw": "<5",
+          "low": null,
+          "high": 5.0,
+          "unit": "U/mL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": "many labs differ; treat as qualitative"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:165",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:578"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Immunology & Rheumatology"
+      ],
+      "conditions": [
+        "Sjogren syndrome / SLE"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "rnp",
+      "name": "Anti-RNP antibodies",
+      "abbreviations": [
+        "RNP"
+      ],
+      "aliases": [
+        "rnp"
+      ],
+      "units": {
+        "canonical": "AU/mL",
+        "accepted": [
+          "AU/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:582",
+          "raw": "<5",
+          "low": null,
+          "high": 5.0,
+          "unit": "AU/mL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": ""
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:166",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:582"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Immunology & Rheumatology"
+      ],
+      "conditions": [
+        "Mixed connective tissue disease"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "sm_antibodies",
+      "name": "Anti-Smith antibodies",
+      "abbreviations": [
+        "anti-Sm"
+      ],
+      "aliases": [
+        "sm_antibodies"
+      ],
+      "units": {
+        "canonical": "index",
+        "accepted": [
+          "index"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:586",
+          "raw": "<0.5",
+          "low": null,
+          "high": 0.5,
+          "unit": "index",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": "lab-dependent"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:167",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:586"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Immunology & Rheumatology"
+      ],
+      "conditions": [
+        "Systemic lupus erythematosus"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "anca",
+      "name": "Anti-neutrophil cytoplasmic antibodies",
+      "abbreviations": [
+        "ANCA"
+      ],
+      "aliases": [
+        "anca"
+      ],
+      "units": {
+        "canonical": "titer",
+        "accepted": [
+          "IU/mL",
+          "titer"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:590",
+          "raw": "<1:20",
+          "low": null,
+          "high": null,
+          "unit": "titer",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": "pattern (c-ANCA/p-ANCA) matters"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:168",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:590"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Immunology & Rheumatology"
+      ],
+      "conditions": [
+        "ANCA-associated vasculitis"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": true,
+        "covariate": false,
+        "note": "Schema description says IU/mL but ref unit is 'titer' with range '<1:20' (not numerically comparable to a float).",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "anti_ena",
+      "name": "Anti-extractable nuclear antigen antibodies",
+      "abbreviations": [
+        "ENA"
+      ],
+      "aliases": [
+        "anti_ena"
+      ],
+      "units": {
+        "canonical": "index",
+        "accepted": [
+          "titer",
+          "index"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:594",
+          "raw": "<0.5",
+          "low": null,
+          "high": 0.5,
+          "unit": "index",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": "extractable nuclear antigen panel"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:169",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:594"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Immunology & Rheumatology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": true,
+        "covariate": false,
+        "note": "Schema description says titer; ref unit is 'index'.",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "il6",
+      "name": "Interleukin-6",
+      "abbreviations": [
+        "IL-6"
+      ],
+      "aliases": [
+        "il6"
+      ],
+      "units": {
+        "canonical": "pg/mL",
+        "accepted": [
+          "pg/mL"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:598",
+          "raw": "<7",
+          "low": null,
+          "high": 7.0,
+          "unit": "pg/mL",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": "assay-dependent; elevated in inflammation"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:170",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:598"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Immunology & Rheumatology"
+      ],
+      "conditions": [
+        "Systemic inflammation"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": false
+      }
+    },
+    {
+      "id": "allergy_panel",
+      "name": "Comprehensive allergy profile",
+      "abbreviations": [],
+      "aliases": [
+        "specific IgE / food IgG panel",
+        "allergy_panel"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [
+        {
+          "source": "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:602",
+          "raw": "lab-specific",
+          "low": null,
+          "high": null,
+          "unit": "",
+          "sex": "all",
+          "age_min": 0,
+          "age_max": 120,
+          "note": "results vary widely by allergens tested; report as specific IgE values per allergen"
+        }
+      ],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:171",
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:602"
+      ],
+      "models": [
+        "llm_insight"
+      ],
+      "required_by": [],
+      "specialties": [
+        "Immunology & Rheumatology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "Not a single biomarker; float input for a multi-allergen panel; reference 'lab-specific'.",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "hematocrit",
+      "name": "Hematocrit",
+      "abbreviations": [
+        "Hct"
+      ],
+      "aliases": [
+        "Hematocrit"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:818"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Hematology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "rbc_count",
+      "name": "Red blood cell count",
+      "abbreviations": [
+        "RBC"
+      ],
+      "aliases": [
+        "RBC count"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:818"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Hematology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "mch",
+      "name": "Mean corpuscular hemoglobin",
+      "abbreviations": [
+        "MCH"
+      ],
+      "aliases": [
+        "MCH"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:818"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Hematology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "mchc",
+      "name": "Mean corpuscular hemoglobin concentration",
+      "abbreviations": [
+        "MCHC"
+      ],
+      "aliases": [
+        "MCHC"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:818"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Hematology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "platelet_count",
+      "name": "Platelet count",
+      "abbreviations": [
+        "PLT"
+      ],
+      "aliases": [
+        "Platelet count"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:818"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Hematology"
+      ],
+      "conditions": [
+        "Liver fibrosis"
+      ],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "neutrophils",
+      "name": "Neutrophils",
+      "abbreviations": [],
+      "aliases": [
+        "Neutrophils"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:818"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Hematology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "monocytes",
+      "name": "Monocytes",
+      "abbreviations": [],
+      "aliases": [
+        "Monocytes"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:818"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Hematology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "eosinophils",
+      "name": "Eosinophils",
+      "abbreviations": [],
+      "aliases": [
+        "Eosinophils"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:818"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Hematology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "basophils",
+      "name": "Basophils",
+      "abbreviations": [],
+      "aliases": [
+        "Basophils"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:818"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Hematology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "prolactin",
+      "name": "Prolactin",
+      "abbreviations": [
+        "PRL"
+      ],
+      "aliases": [
+        "Prolactin"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:821"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "non_hdl_cholesterol",
+      "name": "Non-HDL cholesterol",
+      "abbreviations": [
+        "non-HDL-C"
+      ],
+      "aliases": [
+        "Non-HDL Cholesterol"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:830"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Cardiology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "nt_probnp",
+      "name": "NT-proBNP",
+      "abbreviations": [
+        "NT-proBNP"
+      ],
+      "aliases": [
+        "NT-proBNP"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:833"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Cardiology"
+      ],
+      "conditions": [
+        "Heart failure"
+      ],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "manganese",
+      "name": "Manganese",
+      "abbreviations": [
+        "Mn"
+      ],
+      "aliases": [
+        "Manganese"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:836"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Clinical Nutrition & Toxicology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "lead",
+      "name": "Lead",
+      "abbreviations": [
+        "Pb"
+      ],
+      "aliases": [
+        "Lead"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:836"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Clinical Nutrition & Toxicology"
+      ],
+      "conditions": [
+        "Lead toxicity"
+      ],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "mercury",
+      "name": "Mercury",
+      "abbreviations": [
+        "Hg"
+      ],
+      "aliases": [
+        "Mercury"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:836"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Clinical Nutrition & Toxicology"
+      ],
+      "conditions": [
+        "Mercury toxicity"
+      ],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "cadmium",
+      "name": "Cadmium",
+      "abbreviations": [
+        "Cd"
+      ],
+      "aliases": [
+        "Cadmium"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:836"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Clinical Nutrition & Toxicology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "arsenic",
+      "name": "Arsenic",
+      "abbreviations": [
+        "As"
+      ],
+      "aliases": [
+        "Arsenic"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:836"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Clinical Nutrition & Toxicology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "transferrin_saturation",
+      "name": "Transferrin saturation",
+      "abbreviations": [
+        "TSAT"
+      ],
+      "aliases": [
+        "Transferrin Saturation"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:839"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Hematology"
+      ],
+      "conditions": [
+        "Iron overload / deficiency"
+      ],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "ferritin",
+      "name": "Ferritin",
+      "abbreviations": [],
+      "aliases": [
+        "Ferritin"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:839"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Hematology"
+      ],
+      "conditions": [
+        "Iron deficiency / overload"
+      ],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "soluble_transferrin_receptor",
+      "name": "Soluble transferrin receptor",
+      "abbreviations": [
+        "sTfR"
+      ],
+      "aliases": [
+        "Soluble Transferrin Receptor"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:839"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Hematology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "pth",
+      "name": "Parathyroid hormone",
+      "abbreviations": [
+        "PTH"
+      ],
+      "aliases": [
+        "PTH"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:842"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [
+        "Hyperparathyroidism"
+      ],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "folate",
+      "name": "Folate",
+      "abbreviations": [],
+      "aliases": [
+        "folic acid",
+        "Folate"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:845"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Clinical Nutrition"
+      ],
+      "conditions": [
+        "Folate deficiency"
+      ],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "vitamin_b6",
+      "name": "Vitamin B6",
+      "abbreviations": [],
+      "aliases": [
+        "pyridoxine",
+        "Vitamin B6"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:845"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Clinical Nutrition"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "vitamin_c",
+      "name": "Vitamin C",
+      "abbreviations": [],
+      "aliases": [
+        "ascorbic acid",
+        "Vitamin C"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:845"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Clinical Nutrition"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "vitamin_a",
+      "name": "Vitamin A",
+      "abbreviations": [],
+      "aliases": [
+        "retinol",
+        "Vitamin A"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:845"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Clinical Nutrition"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "vitamin_e",
+      "name": "Vitamin E",
+      "abbreviations": [],
+      "aliases": [
+        "tocopherol",
+        "Vitamin E"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:845"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Clinical Nutrition"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "vitamin_k",
+      "name": "Vitamin K",
+      "abbreviations": [],
+      "aliases": [
+        "Vitamin K"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:845"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Clinical Nutrition"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "aldosterone",
+      "name": "Aldosterone",
+      "abbreviations": [],
+      "aliases": [
+        "Aldosterone"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:851"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "catecholamines",
+      "name": "Catecholamines",
+      "abbreviations": [],
+      "aliases": [
+        "Catecholamines"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:851"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "metanephrines",
+      "name": "Metanephrines",
+      "abbreviations": [],
+      "aliases": [
+        "written 'Metonephrines' in prompt (typo)",
+        "Metonephrines"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:851"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Endocrinology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "he4",
+      "name": "Human epididymis protein 4",
+      "abbreviations": [
+        "HE4"
+      ],
+      "aliases": [
+        "HE4"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:854"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Oncology"
+      ],
+      "conditions": [
+        "Ovarian cancer"
+      ],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "roma_score",
+      "name": "ROMA score",
+      "abbreviations": [
+        "ROMA"
+      ],
+      "aliases": [
+        "Risk of Ovarian Malignancy Algorithm",
+        "ROMA score"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:854"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Oncology"
+      ],
+      "conditions": [
+        "Ovarian cancer risk"
+      ],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "iga",
+      "name": "Immunoglobulin A",
+      "abbreviations": [
+        "IgA"
+      ],
+      "aliases": [
+        "IgA"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:857"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Immunology & Rheumatology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "igm",
+      "name": "Immunoglobulin M",
+      "abbreviations": [
+        "IgM"
+      ],
+      "aliases": [
+        "IgM"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:857"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Immunology & Rheumatology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "complement_c3",
+      "name": "Complement C3",
+      "abbreviations": [
+        "C3"
+      ],
+      "aliases": [
+        "Complement C3"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:857"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Immunology & Rheumatology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "complement_c4",
+      "name": "Complement C4",
+      "abbreviations": [
+        "C4"
+      ],
+      "aliases": [
+        "C4"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:857"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Immunology & Rheumatology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "lymphocyte_subsets",
+      "name": "Lymphocyte subsets",
+      "abbreviations": [],
+      "aliases": [
+        "lymphocyte subsets (if tested)",
+        "lymphocyte subsets"
+      ],
+      "units": {
+        "canonical": "",
+        "accepted": [],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:857"
+      ],
+      "models": [],
+      "required_by": [],
+      "specialties": [
+        "Immunology & Rheumatology"
+      ],
+      "conditions": [],
+      "flags": {
+        "prompt_only": true,
+        "no_unit_in_repo": true,
+        "no_range_in_repo": true,
+        "unit_inconsistency": false,
+        "covariate": false,
+        "note": "",
+        "needs_medical_validation": true
+      }
+    },
+    {
+      "id": "chronological_age",
+      "name": "Chronological age (covariate)",
+      "abbreviations": [],
+      "aliases": [
+        "age",
+        "chronic_age",
+        "ChronicAge"
+      ],
+      "units": {
+        "canonical": "years (int)",
+        "accepted": [
+          "years (int)",
+          "years"
+        ],
+        "conversions": {}
+      },
+      "reference_ranges": [],
+      "sources": [
+        "LLMSMedicalnsightAPIWithJSONRefRanges/app.py:41",
+        "Biological_Age_Prediction/main.py:29",
+        "Biological_Age_Prediction/xgb_model_reg.pkl:feature_names_in_",
+        "Biological_age/Modelapi.py:45",
+        "Biological_age/scaler.pkl:feature_names_in_"
+      ],
+      "models": [
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "required_by": [
+        "bioage_xgb",
+        "bioage_v2"
+      ],
+      "specialties": [
+        "Preventive & Longevity Medicine"
+      ],
+      "conditions": [
+        "Biological aging"
+      ],
+      "flags": {
+        "prompt_only": false,
+        "no_unit_in_repo": false,
+        "no_range_in_repo": false,
+        "unit_inconsistency": false,
+        "covariate": true,
+        "note": "Covariate, not a biomarker. bioage_xgb types it int.",
+        "needs_medical_validation": true
+      }
+    }
+  ]
+}

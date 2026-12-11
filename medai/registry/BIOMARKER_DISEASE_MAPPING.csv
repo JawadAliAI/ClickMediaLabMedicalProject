@@ -1,0 +1,95 @@
+biomarker_id,condition,relationship,basis,evidence
+urea,Kidney dysfunction,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+creatinine,Chronic kidney disease,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+creatinine,Biological aging (PhenoAge-style),model feature,repo_evidence,feature in bioage_xgb/bioage_v2
+uric_acid,Gout / hyperuricemia,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+calcium,Hypercalcemia / hypocalcemia,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+sodium,Hyponatremia / hypernatremia,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+potassium,Hypokalemia / hyperkalemia,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+amylase,Pancreatitis,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+lipase,Pancreatitis,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+egfr,Chronic kidney disease,used in validated score (KDIGO staging uses eGFR),standard_clinical_knowledge,general clinical association; not encoded in repo logic
+wbc,Infection / inflammation,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+wbc,Biological aging (PhenoAge-style),model feature,repo_evidence,feature in bioage_xgb/bioage_v2
+hemoglobin,Anemia,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+mcv,Anemia (micro/macrocytic classification),descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+mcv,Biological aging (PhenoAge-style),model feature,repo_evidence,feature in bioage_xgb/bioage_v2
+rdw,Anemia,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+rdw,Biological aging (PhenoAge-style),model feature,repo_evidence,feature in bioage_xgb/bioage_v2
+lymphocytes,Immune status,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+lymphocytes,Biological aging (PhenoAge-style),model feature,repo_evidence,feature in bioage_xgb/bioage_v2
+fasting_blood_sugar,Diabetes mellitus,descriptive marker (diagnostic criteria use fasting glucose),standard_clinical_knowledge,general clinical association; not encoded in repo logic
+fasting_blood_sugar,Prediabetes,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+fasting_blood_sugar,Biological aging (PhenoAge-style),model feature,repo_evidence,feature in bioage_xgb/bioage_v2
+hb1ac,Diabetes mellitus,descriptive marker (diagnostic criteria use HbA1c),standard_clinical_knowledge,general clinical association; not encoded in repo logic
+hb1ac,Prediabetes,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+insulin,Insulin resistance,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+c_peptide,Diabetes mellitus (beta-cell function),descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+homa_ir,Insulin resistance,used in validated score (HOMA-IR is itself the score),standard_clinical_knowledge,general clinical association; not encoded in repo logic
+total_cholesterol,Dyslipidemia,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+total_cholesterol,Atherosclerotic cardiovascular disease risk,used in validated score (e.g. pooled cohort equations),standard_clinical_knowledge,general clinical association; not encoded in repo logic
+ldl,Dyslipidemia,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+ldl,Atherosclerotic cardiovascular disease risk,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+hdl,Dyslipidemia,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+hdl,Atherosclerotic cardiovascular disease risk,used in validated score (e.g. pooled cohort equations),standard_clinical_knowledge,general clinical association; not encoded in repo logic
+triglycerides,Hypertriglyceridemia,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+apo_b,Atherosclerotic cardiovascular disease risk,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+albumin,Liver disease,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+albumin,Malnutrition,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+albumin,Biological aging (PhenoAge-style),model feature,repo_evidence,feature in bioage_xgb/bioage_v2
+alt,Liver injury,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+ast,Liver injury,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+ast,Liver fibrosis,"used in validated score (FIB-4, APRI)",standard_clinical_knowledge,general clinical association; not encoded in repo logic
+alp,Cholestatic liver disease,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+alp,Bone disorders,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+alp,Biological aging (PhenoAge-style),model feature,repo_evidence,feature in bioage_xgb/bioage_v2
+ggt,Cholestasis / alcohol-related liver injury,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+total_bilirubin,Hyperbilirubinemia / jaundice,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+ammonia,Hepatic encephalopathy,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+hs_crp,Systemic inflammation,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+hs_crp,Cardiovascular risk,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+hs_crp,Biological aging (PhenoAge-style),model feature,repo_evidence,feature in bioage_xgb/bioage_v2
+ck,Muscle injury,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+ck_mb,Myocardial injury,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+homocysteine,Cardiovascular risk,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+iron,Iron deficiency / overload,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+tibc,Iron deficiency,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+vitamin_d,Vitamin D deficiency,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+vitamin_b12,Vitamin B12 deficiency,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+total_testosterone,Hypogonadism (male),descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+lh,Gonadal / pituitary disorders,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+fsh,Menopause / gonadal failure,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+tsh,Hypothyroidism / hyperthyroidism,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+free_t3,Hyperthyroidism,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+free_t4,Hypothyroidism / hyperthyroidism,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+tpo_ab,Autoimmune thyroiditis,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+tg_ab,Autoimmune thyroiditis,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+cortisol,Adrenal insufficiency / Cushing syndrome,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+acth,Adrenal / pituitary disorders,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+ca125,Ovarian cancer (monitoring),"descriptive only, not diagnostic",standard_clinical_knowledge,general clinical association; not encoded in repo logic
+ca15_3,Breast cancer (monitoring),"descriptive only, not diagnostic",standard_clinical_knowledge,general clinical association; not encoded in repo logic
+ca19_9,Pancreatic cancer (monitoring),"descriptive only, not diagnostic",standard_clinical_knowledge,general clinical association; not encoded in repo logic
+psa,Prostate cancer,"descriptive only, not diagnostic",standard_clinical_knowledge,general clinical association; not encoded in repo logic
+cea,Colorectal cancer (monitoring),"descriptive only, not diagnostic",standard_clinical_knowledge,general clinical association; not encoded in repo logic
+calcitonin,Medullary thyroid carcinoma,"descriptive only, not diagnostic",standard_clinical_knowledge,general clinical association; not encoded in repo logic
+afp,Hepatocellular carcinoma / germ cell tumors,"descriptive only, not diagnostic",standard_clinical_knowledge,general clinical association; not encoded in repo logic
+ana,Systemic autoimmune disease (e.g. SLE),descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+ige,Allergic / atopic disease,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+anti_ccp,Rheumatoid arthritis,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+dsdna,Systemic lupus erythematosus,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+ssa_ssb,Sjogren syndrome / SLE,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+rnp,Mixed connective tissue disease,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+sm_antibodies,Systemic lupus erythematosus,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+anca,ANCA-associated vasculitis,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+il6,Systemic inflammation,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+platelet_count,Liver fibrosis,"used in validated score (FIB-4, APRI)",standard_clinical_knowledge,general clinical association; not encoded in repo logic
+nt_probnp,Heart failure,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+lead,Lead toxicity,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+mercury,Mercury toxicity,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+transferrin_saturation,Iron overload / deficiency,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+ferritin,Iron deficiency / overload,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+pth,Hyperparathyroidism,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+folate,Folate deficiency,descriptive marker,standard_clinical_knowledge,general clinical association; not encoded in repo logic
+he4,Ovarian cancer,"descriptive only, not diagnostic",standard_clinical_knowledge,general clinical association; not encoded in repo logic
+roma_score,Ovarian cancer risk,"used in validated score (ROMA) - descriptive only, not diagnostic",standard_clinical_knowledge,general clinical association; not encoded in repo logic
+chronological_age,Biological aging,model feature,repo_evidence,feature in bioage_xgb/bioage_v2
