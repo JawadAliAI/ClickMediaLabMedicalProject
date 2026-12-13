@@ -1,0 +1,12 @@
+FROM node:20-bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-pip ffmpeg curl && rm -rf /var/lib/apt/lists/*
+RUN pip3 install --no-cache-dir --break-system-packages edge-tts gTTS numpy nltk g2p_en
+WORKDIR /app/DocAva
+COPY DocAva/apps/backend/package.json DocAva/apps/backend/yarn.lock ./apps/backend/
+RUN cd apps/backend && npm install --omit=dev --no-audit --no-fund
+COPY DocAva/apps/frontend/package.json DocAva/apps/frontend/yarn.lock ./apps/frontend/
+RUN cd apps/frontend && npm install --no-audit --no-fund
+COPY DocAva/apps ./apps
+RUN cd apps/frontend && npx vite build
+COPY deploy/docava-start.sh /docava-start.sh
+CMD ["sh", "/docava-start.sh"]

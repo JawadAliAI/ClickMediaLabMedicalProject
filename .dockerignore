@@ -1,0 +1,11 @@
+.git
+.venv
+**/node_modules
+**/__pycache__
+**/*.pyc
+logs
+**/data
+**/dist
+DocAva/apps/backend/audios
+DocAva/apps/backend/tmp
+DocAva/Rhubarb-Lip-Sync-*

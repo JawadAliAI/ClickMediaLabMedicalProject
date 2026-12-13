@@ -1,0 +1,46 @@
+name: medai-suite
+x-py: &py
+  build: { context: .., dockerfile: deploy/Dockerfile.py }
+  image: medai-suite-py
+  restart: unless-stopped
+services:
+  chat:
+    <<: *py
+    working_dir: /app/ProWellChatDoc
+    command: uvicorn app:app --host 0.0.0.0 --port 8010
+    env_file: ../ProWellChatDoc/.env
+    volumes: [chatdata:/app/ProWellChatDoc/data]
+  insight:
+    <<: *py
+    working_dir: /app/LLMSMedicalnsightAPIWithJSONRefRanges
+    command: uvicorn app:app --host 0.0.0.0 --port 8001
+    env_file: ../LLMSMedicalnsightAPIWithJSONRefRanges/.env
+  bio_xgb:
+    <<: *py
+    working_dir: /app/Biological_Age_Prediction
+    command: uvicorn main:app --host 0.0.0.0 --port 8002
+  bio_v2:
+    <<: *py
+    working_dir: /app/Biological_age
+    command: uvicorn Modelapi:app --host 0.0.0.0 --port 8003
+  gateway:
+    <<: *py
+    working_dir: /app/combined
+    command: python gateway.py
+    env_file: ../LLMSMedicalnsightAPIWithJSONRefRanges/.env
+    environment:
+      PORT: "9100"
+      CHAT_URL: http://chat:8010
+      INSIGHT_URL: http://insight:8001
+      BIO_XGB_URL: http://bio_xgb:8002
+      BIO_V2_URL: http://bio_v2:8003
+      AVATAR_URL: http://76.13.197.41:5174
+    ports: ["9100:9100"]
+    volumes: [gwdata:/app/combined/data, medaidata:/app/medai/data]
+    depends_on: [chat, insight, bio_xgb, bio_v2]
+  docava:
+    build: { context: .., dockerfile: deploy/Dockerfile.docava }
+    image: medai-suite-docava
+    restart: unless-stopped
+    ports: ["5174:5173"]
+volumes: { chatdata: {}, gwdata: {}, medaidata: {} }
